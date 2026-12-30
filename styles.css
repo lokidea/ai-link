@@ -586,6 +586,161 @@ code {
   font-size: 1rem;
 }
 
+/* ==========================================================================
+   Rolling 30-Day News Section
+   ========================================================================== */
+.news-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.news-meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  color: var(--text-muted);
+}
+
+.news-meta-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.news-schedule-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.news-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.news-count {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+@media (max-width: 820px) {
+  .news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.news-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.news-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.news-card-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.news-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.news-source {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.news-title {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.42;
+  font-weight: 700;
+}
+
+.news-title a {
+  color: var(--text);
+  text-decoration: none;
+  display: inline;
+}
+
+.news-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.news-title svg {
+  display: inline-block;
+  vertical-align: -0.14em;
+  margin-inline-start: 0.22rem;
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+
+.news-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.news-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
 /* Three Worlds Grid */
 .worlds-grid {
   display: grid;
@@ -1278,6 +1433,8 @@ code {
   .world-card,
   .project-card,
   .playbook-card,
+  .news-card,
+  .news-meta-bar,
   .directory-controls,
   .table-wrapper,
   .callout,
@@ -1296,6 +1453,8 @@ code {
 @media print {
   .site-header,
   .hero-actions,
+  .news-toolbar,
+  .news-expand-wrap,
   .directory-controls,
   .toast {
     display: none !important;
@@ -1304,6 +1463,7 @@ code {
     background: #fff;
     color: #000;
   }
+  .news-grid,
   .project-grid,
   .worlds-grid,
   .playbook-grid {

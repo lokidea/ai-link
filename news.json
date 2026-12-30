@@ -1,0 +1,220 @@
+{
+  "updated_at": "2026-12-30T14:23:00+08:00",
+  "schedule_label": "每日 08:30 / 20:30（台灣時間）自動更新",
+  "window_days": 30,
+  "window_start": "2026-11-30",
+  "window_end": "2026-12-30",
+  "items": [
+    {
+      "id": "2026-12-30-hermes-iphone-app",
+      "date": "2026-12-30",
+      "category": "open-cli",
+      "title": "Hermes Agent 推出 iPhone App，支援手機遠端審核工具呼叫與管理 MCP Server",
+      "summary": "開源常駐代理 Hermes Agent 行動端已支援直接核准或攔截敏感 Tool Calls，並可在手機端管理自架主機上的 API Keys、MCP Servers 與設定檔，補強開源代理的行動審批體驗。",
+      "source": "KB Technologies",
+      "url": "https://www.kbytechnologies.com/news-ai/hermes-agent-iphone-app-approve-tool-calls-manage-api-keys-mcp-servers",
+      "tags": [
+        "Hermes Agent",
+        "MCP",
+        "行動審批"
+      ]
+    },
+    {
+      "id": "2026-12-29-antigravity-remote-forking",
+      "date": "2026-12-29",
+      "category": "open-cli",
+      "title": "Google Antigravity 新增網頁端遠端分支、互動式 MCP Apps 與外掛跨裝置同步",
+      "summary": "Google Antigravity 針對個人 Google 帳號釋出網頁對話分支（Remote Forking）、互動式 MCP Apps、跨裝置外掛同步與桌面檔案預覽，搭配同月上線的 Android／iOS 行動版進一步串連多裝置工作流。",
+      "source": "TestingCatalog",
+      "url": "https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/",
+      "tags": [
+        "Antigravity",
+        "MCP Apps",
+        "Google"
+      ]
+    },
+    {
+      "id": "2026-12-28-grok-bot-outage",
+      "date": "2026-12-28",
+      "category": "cloud-agent",
+      "title": "SpaceXSI 排除 Grok Bot 與 Grok Build 逾 5 小時服務中斷事件",
+      "summary": "本次異常波及 Grok Bot、Grok Build Automations、Cloud Agents、終端介面與桌面端共六項元件，凸顯過度依賴單一雲端常駐代理執行排程工作時的單點可用性風險。",
+      "source": "Zeniteq",
+      "url": "https://www.zeniteq.com/news/spacexsi-resolves-5-hour-grok-build-and-grok-bot-outage-9tv60s",
+      "tags": [
+        "Grok Bot",
+        "Grok Build",
+        "可用性"
+      ]
+    },
+    {
+      "id": "2026-12-27-amazon-shopping-mcp",
+      "date": "2026-12-27",
+      "category": "protocol",
+      "title": "Amazon 啟用 Shopping MCP 介面，並傳出與 Meta Muse、OpenAI Dots 洽談串接",
+      "summary": "Amazon 透過購物導向的 MCP 介面開始對外部 AI 代理開放商品互動能力，並傳出正與 Meta Muse 及 ChatGPT Dots 商談合作，成為大型零售平台從「封鎖爬蟲」轉向「標準化 MCP 授權」的指標事件。",
+      "source": "BigGo Finance",
+      "url": "https://finance.biggo.com/news/a4314520-5c67-434f-9b59-b46b906a46db",
+      "tags": [
+        "MCP",
+        "Meta Muse",
+        "ChatGPT Dots",
+        "Amazon"
+      ]
+    },
+    {
+      "id": "2026-12-23-openclaw-v2026-12-23",
+      "date": "2026-12-23",
+      "category": "open-cli",
+      "title": "OpenClaw 推出 v2026.12.23 大型版本更新，彙整 69 位貢獻者逾 180 項 PR",
+      "summary": "高人氣開源常駐個人代理 OpenClaw 持續高頻迭代，12 月連發多個穩定性與復原能力修補版本，v2026.12.23 集結 209 筆提交強化長時任務與多通道整合可靠度。",
+      "source": "OpenClaw / GitHub",
+      "url": "https://github.com/openclaw/openclaw/releases",
+      "tags": [
+        "OpenClaw",
+        "開源常駐代理"
+      ]
+    },
+    {
+      "id": "2026-12-23-hermes-v1-1-0",
+      "date": "2026-12-23",
+      "category": "open-cli",
+      "title": "Hermes Agent 發布 v1.1.0，新增 Beta Plugin SDK 並最佳化電腦操作流程",
+      "summary": "Nous Research 釋出 Hermes Agent v1.1.0，縮短 Computer Use 執行步數、推出測試版 Plugin SDK 方便擴充自訂整合，並於 12 月底持續釋出 v1.1.2 Canary 修補更新。",
+      "source": "NousResearch / GitHub",
+      "url": "https://github.com/NousResearch/hermes-agent/releases",
+      "tags": [
+        "Hermes Agent",
+        "Plugin SDK",
+        "Computer Use"
+      ]
+    },
+    {
+      "id": "2026-12-22-cisa-servicenow-cve",
+      "date": "2026-12-22",
+      "category": "enterprise",
+      "title": "CISA 將 ServiceNow AI 平台漏洞（CVE-2026-138442）列入已知遭利用清單",
+      "summary": "美國網路安全局（CISA）針對 ServiceNow AI Platform 漏洞發布緊急修補警告，凸顯企業在部署高權限跨部門 AI 控制面時，必須同步做好沙盒隔離與快速修補機制。",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "tags": [
+        "ServiceNow",
+        "企業安全",
+        "CVE"
+      ]
+    },
+    {
+      "id": "2026-12-21-meta-muse-network",
+      "date": "2026-12-21",
+      "category": "cloud-agent",
+      "title": "Meta 發表「Muse Network」，讓不同使用者的個人 AI 代理直接互相溝通",
+      "summary": "Meta 推出 Muse Network 支援跨用戶 Muse 代理直接協調行程與資訊，強調聯絡人層級授權、Sentinel 監控 AI 與端對端加密；同日 Muse 亦於 Ray-Ban 智慧眼鏡展開測試。",
+      "source": "BigGo Finance",
+      "url": "https://finance.biggo.com/news/74830e8e-754b-4292-8d60-c1375a43bb77",
+      "tags": [
+        "Meta Muse",
+        "Muse Network",
+        "Agent-to-Agent"
+      ]
+    },
+    {
+      "id": "2026-12-21-deepmind-agent-security",
+      "date": "2026-12-21",
+      "category": "enterprise",
+      "title": "Google DeepMind 推出即時 AI Agent 安全監護架構，首波導入 Antigravity Auto 模式",
+      "summary": "Google DeepMind 發表針對自主代理執行系統指令與瀏覽外部連結的即時安全監督機制，協助在背景自動化與防禦提示詞注入（Prompt Injection）之間取得平衡。",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "tags": [
+        "Antigravity",
+        "Google DeepMind",
+        "資安監控"
+      ]
+    },
+    {
+      "id": "2026-12-21-claude-opus-sonnet-5-6-duet",
+      "date": "2026-12-21",
+      "category": "cloud-agent",
+      "title": "Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6，同步推送至 Claude Duet",
+      "summary": "Anthropic 發布新一代 Opus 5.6 與 Sonnet 5.6 模型，並開放 Pro、Max、Ultra 等訂閱用戶直接在 Claude Duet 設定中切換底層模型與推理強度（Effort Level）。",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "tags": [
+        "Claude Duet",
+        "Anthropic",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "id": "2026-12-15-openai-dotmail-plus",
+      "date": "2026-12-15",
+      "category": "cloud-agent",
+      "title": "OpenAI 擴大開放 ChatGPT Plus 領取專屬 @dotmail.com 信箱並可對外聯繫",
+      "summary": "繼 Pro 與 Business 方案於 12/8 率先啟用後，月費 20 美元的 Plus 用戶也可替自己的 Dot 申請專屬信箱，不需授權整個 Gmail 即可轉寄派工，並新增代表用戶寄信聯絡外部對象的能力。",
+      "source": "Slate",
+      "url": "https://www.slate.co.il/en/news/2026-12-17-chatgpt-dots-email-address-now-on-plus",
+      "tags": [
+        "ChatGPT Dots",
+        "Dotmail",
+        "OpenAI"
+      ]
+    },
+    {
+      "id": "2026-12-10-duet-global-muse-taiwan",
+      "date": "2026-12-10",
+      "category": "cloud-agent",
+      "title": "Claude Duet 取消候補開放全球 153 國，Meta Muse 同日正式登台",
+      "summary": "Anthropic 宣布 Claude Duet 走出研究預覽並在台灣等 153 國全面開放（Team 方案於 12/17 預設啟用）；同日 Meta Muse 也在台灣上線並攜手 momo、PChome、蝦皮等 11 家在地夥伴。",
+      "source": "Anthropic / Claude",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "tags": [
+        "Claude Duet",
+        "Meta Muse",
+        "台灣上線"
+      ]
+    },
+    {
+      "id": "2026-12-09-uk-cma-meta-whatsapp",
+      "date": "2026-12-09",
+      "category": "enterprise",
+      "title": "英國 CMA 啟動反壟斷調查：檢視 Meta 是否在 WhatsApp 封鎖競爭對手 AI Agent",
+      "summary": "英國競爭與市場管理局（CMA）針對 Meta 限制其他廠商 AI 代理透過 WhatsApp 服務用戶展開正式調查，成為大廠「圍牆花園」與跨廠商代理互通的首批重量級監管案例。",
+      "source": "UK Gov (CMA)",
+      "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+      "tags": [
+        "Meta Muse",
+        "WhatsApp",
+        "反壟斷監管"
+      ]
+    },
+    {
+      "id": "2026-12-08-aaif-mcp-5b-downloads",
+      "date": "2026-12-08",
+      "category": "protocol",
+      "title": "Agentic AI Foundation (AAIF) 揭露 MCP SDK 下載量破 50 億次，宣布 2027 首波議程",
+      "summary": "同時託管 MCP 與 A2A 的 Linux Foundation 旗下基金會 AAIF 公布 AGNTCon + MCPCon 2027 首波講者，並揭露 MCP SDK 累計下載量突破 50 億次，加速確立跨廠商協定基礎設施。",
+      "source": "Agentic AI Foundation",
+      "url": "https://aaif.io/news/agentic-ai-foundation-announces-first-keynote-speakers-for-agntcon-mcpcon-north-america-2027",
+      "tags": [
+        "AAIF",
+        "MCP",
+        "A2A",
+        "開放標準"
+      ]
+    },
+    {
+      "id": "2026-12-02-openai-dots-plus-global",
+      "date": "2026-12-02",
+      "category": "cloud-agent",
+      "title": "OpenAI 將 ChatGPT Dots 全面下放至全球 ChatGPT Plus 用戶",
+      "summary": "OpenAI 宣布背景常駐代理 ChatGPT Dots 不再只限高價 Pro／Business 方案，擴大開放至全球 Plus 訂閱戶（含台灣與歐洲），讓個人雲端常駐代理跨入主流訂閱門檻。",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "tags": [
+        "ChatGPT Dots",
+        "OpenAI",
+        "Plus"
+      ]
+    }
+  ]
+}

@@ -727,6 +727,202 @@ function initDirectory() {
 }
 
 /* ==========================================================================
+   HTML Escaping Utility
+   ========================================================================== */
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+/* ==========================================================================
+   Rolling 30-Day News Section (loads ./news.json)
+   ========================================================================== */
+const NEWS_CATEGORIES = [
+  { id: "all", label: "全部動態" },
+  { id: "cloud-agent", label: "雲端個人代理" },
+  { id: "open-cli", label: "開源代理與 CLI" },
+  { id: "protocol", label: "協定與標準" },
+  { id: "enterprise", label: "企業與安全治理" },
+];
+
+async function initNewsSection() {
+  const listEl = document.getElementById("news-list");
+  const catBarEl = document.getElementById("news-category-bar");
+  const countEl = document.getElementById("news-count");
+  const windowEl = document.getElementById("news-window");
+  const updatedEl = document.getElementById("news-updated");
+  const scheduleEl = document.getElementById("news-schedule");
+  const heroUpdatedEl = document.getElementById("hero-updated");
+  const statNewsCountEl = document.getElementById("stat-news-count");
+  const expandWrap = document.getElementById("news-expand-wrap");
+  const expandBtn = document.getElementById("news-expand-btn");
+
+  if (!listEl || !catBarEl) return;
+
+  let data;
+  try {
+    const res = await fetch("./news.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
+  } catch {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <p>目前無法載入最新新聞資料，請重新整理頁面或前往 GitHub 檢視 <code>news.json</code>。</p>
+      </div>
+    `;
+    if (countEl) countEl.textContent = "載入失敗";
+    return;
+  }
+
+  const windowDays = Number(data.window_days) || 30;
+  const allItems = Array.isArray(data.items) ? [...data.items] : [];
+  allItems.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  // Format updated_at cleanly in Asia/Taipei
+  if (data.updated_at) {
+    const dt = new Date(data.updated_at);
+    if (!Number.isNaN(dt.getTime())) {
+      const formatted = new Intl.DateTimeFormat("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(dt);
+      if (updatedEl) updatedEl.textContent = `${formatted} (UTC+8)`;
+      if (heroUpdatedEl) heroUpdatedEl.textContent = `最後更新：${formatted} (台灣時間)`;
+    }
+  }
+
+  if (windowEl && data.window_start && data.window_end) {
+    windowEl.textContent = `${data.window_start} ～ ${data.window_end}（過去 ${windowDays} 天）`;
+  }
+  if (scheduleEl && data.schedule_label) {
+    scheduleEl.textContent = data.schedule_label;
+  }
+  if (statNewsCountEl) {
+    statNewsCountEl.textContent = `${allItems.length} 則`;
+  }
+
+  const catLabels = Object.fromEntries(NEWS_CATEGORIES.map((c) => [c.id, c.label]));
+  const state = {
+    category: "all",
+    expanded: false,
+  };
+  const INITIAL_LIMIT = 6;
+
+  NEWS_CATEGORIES.forEach((cat) => {
+    const count =
+      cat.id === "all"
+        ? allItems.length
+        : allItems.filter((item) => item.category === cat.id).length;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-btn";
+    btn.dataset.newsCat = cat.id;
+    btn.setAttribute("aria-pressed", cat.id === "all" ? "true" : "false");
+    btn.innerHTML = `<span>${escapeHtml(cat.label)}</span><span class="cat-count">${count}</span>`;
+
+    btn.addEventListener("click", () => {
+      state.category = cat.id;
+      state.expanded = cat.id !== "all";
+      catBarEl.querySelectorAll(".cat-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.newsCat === cat.id ? "true" : "false");
+      });
+      renderNews();
+    });
+
+    catBarEl.appendChild(btn);
+  });
+
+  expandBtn?.addEventListener("click", () => {
+    state.expanded = !state.expanded;
+    renderNews();
+  });
+
+  function renderNews() {
+    const filtered =
+      state.category === "all"
+        ? allItems
+        : allItems.filter((item) => item.category === state.category);
+
+    const visibleItems =
+      state.category === "all" && !state.expanded
+        ? filtered.slice(0, INITIAL_LIMIT)
+        : filtered;
+
+    if (countEl) {
+      countEl.textContent =
+        visibleItems.length < filtered.length
+          ? `顯示最新 ${visibleItems.length} 則（共 ${filtered.length} 則）`
+          : `共 ${filtered.length} 則近 ${windowDays} 天新聞`;
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <p>近 ${windowDays} 天內尚無此分類新聞。</p>
+        </div>
+      `;
+      if (expandWrap) expandWrap.hidden = true;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    visibleItems.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "news-card";
+      const catLabel = catLabels[item.category] || item.category;
+      const tags = Array.isArray(item.tags) ? item.tags : [];
+
+      card.innerHTML = `
+        <div class="news-card-meta">
+          <div class="news-card-left">
+            <time class="news-date" datetime="${escapeHtml(item.date)}">${escapeHtml(item.date)}</time>
+            <span class="cat-tag">${escapeHtml(catLabel)}</span>
+          </div>
+          <span class="news-source">${escapeHtml(item.source)}</span>
+        </div>
+        <h3 class="news-title">
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+            <span>${escapeHtml(item.title)}</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M6 3h7v7M13 3L6.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </h3>
+        <p class="news-summary">${escapeHtml(item.summary)}</p>
+        <div class="project-tags" aria-label="相關主題標籤">
+          ${tags.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}
+        </div>
+      `;
+      frag.appendChild(card);
+    });
+
+    listEl.replaceChildren(frag);
+
+    if (expandWrap && expandBtn) {
+      if (state.category === "all" && filtered.length > INITIAL_LIMIT) {
+        expandWrap.hidden = false;
+        expandBtn.textContent = state.expanded
+          ? "收合為最新 6 則"
+          : `展開全部 ${filtered.length} 則近 ${windowDays} 天新聞`;
+      } else {
+        expandWrap.hidden = true;
+      }
+    }
+  }
+
+  renderNews();
+}
+
+/* ==========================================================================
    Share Link Copy Helper
    ========================================================================== */
 function initShareButtons() {
@@ -767,6 +963,7 @@ function initShareButtons() {
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initScrollspy();
+  initNewsSection();
   initDirectory();
   initShareButtons();
 });

@@ -38,6 +38,7 @@
       </a>
 
       <nav class="primary-nav" aria-label="章節導覽">
+        <a href="#news">新聞專區</a>
         <a href="#three-worlds">三大世界</a>
         <a href="#matrix">覆蓋度矩陣</a>
         <a href="#directory">生態目錄</a>
@@ -86,23 +87,28 @@
     <section class="hero">
       <div class="container">
         <div class="hero-meta">
-          <span class="hero-meta-tag">ECOSYSTEM FIELD GUIDE · 2026</span>
-          <span>最後更新：2026 年 12 月 30 日</span>
-          <span>繁體中文公開彙整</span>
+          <span class="hero-meta-tag">ECOSYSTEM FIELD GUIDE · LIVE</span>
+          <span id="hero-updated">最後更新：2026-12-30（台灣時間）</span>
+          <span>每日 08:30 / 20:30 自動更新近 30 天動態</span>
         </div>
 
         <h1 id="main-heading" tabindex="-1">2026 跨廠商 AI Agent 互連與階層協作生態指南</h1>
 
         <p class="hero-lead">
-          想讓手邊不同廠商的 AI——從雲端常駐代理（<code>Claude Duet</code>、<code>ChatGPT Dots</code>、<code>Meta Muse</code>、<code>Grok Bot</code>、<code>Gemini Agent</code>）、開源常駐代理（<code>OpenClaw</code>、<code>Hermes</code>），到本機 Coding CLI（<code>Claude Code</code>、<code>Codex</code>、<code>Antigravity</code>）——互相溝通、自由排階層與派工，目前到底有哪些現成協定、開源專案、App 與企業平台？這頁幫你一次攤開現況與真實邊界。
+          想讓手邊不同廠商的 AI——從雲端常駐代理（<code>Claude Duet</code>、<code>ChatGPT Dots</code>、<code>Meta Muse</code>、<code>Grok Bot</code>、<code>Gemini Agent</code>）、開源常駐代理（<code>OpenClaw</code>、<code>Hermes</code>），到本機 Coding CLI（<code>Claude Code</code>、<code>Codex</code>、<code>Antigravity</code>）——互相溝通、自由排階層與派工，目前到底有哪些現成協定、開源專案、App 與企業平台？這頁幫你一次攤開現況、真實邊界與近一個月最新動態。
         </p>
 
         <div class="hero-actions">
-          <a href="#matrix" class="btn-primary">先看整合覆蓋度矩陣</a>
-          <a href="#directory" class="btn-secondary">探索 30+ 互動專案目錄</a>
+          <a href="#news" class="btn-primary">瀏覽近 30 天新聞專區</a>
+          <a href="#matrix" class="btn-secondary">跨廠商整合覆蓋度矩陣</a>
+          <a href="#directory" class="btn-secondary">探索 30+ 互動目錄</a>
         </div>
 
         <div class="summary-strip" aria-label="本指南收錄統計">
+          <div class="stat-item">
+            <span class="stat-num" id="stat-news-count">15 則</span>
+            <span class="stat-label">過去 30 天精選跨廠商動態</span>
+          </div>
           <div class="stat-item">
             <span class="stat-num">3 類</span>
             <span class="stat-label">開放度截然不同的 Agent 世界</span>
@@ -112,14 +118,48 @@
             <span class="stat-label">核心通訊與傳輸標準（A2A / MCP / ACP…）</span>
           </div>
           <div class="stat-item">
-            <span class="stat-num">30+</span>
+            <span class="stat-num">34 項</span>
             <span class="stat-label">開源專案、成品 App 與企業總控台</span>
           </div>
-          <div class="stat-item">
-            <span class="stat-num">C端 ＋ B端</span>
-            <span class="stat-label">涵蓋個人桌面、SaaS、終端機與大型企業</span>
-          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 0: Rolling 30-Day News Section -->
+    <section id="news" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">LATEST NEWS · ROLLING 30 DAYS</span>
+          <h2>新聞專區｜近一個月跨廠商 AI Agent 動態</h2>
+          <p>
+            聚焦過去 30 天內關於跨廠商 AI 代理互通、雲端常駐代理（Duet / Dots / Muse / Grok Bot）、開源常駐代理（OpenClaw / Hermes）、Coding CLI 與企業控制面的重要發布與監管事件。超過一個月的舊聞會隨每日更新自動汰換。
+          </p>
+        </div>
+
+        <div class="news-meta-bar" aria-label="新聞專區更新資訊">
+          <div class="news-meta-group">
+            <span class="news-meta-item"><strong>收錄區間：</strong><span id="news-window">2026-11-30 ～ 2026-12-30（過去 30 天）</span></span>
+            <span class="news-meta-item"><strong>最後更新：</strong><span id="news-updated">載入中…</span></span>
+          </div>
+          <span class="news-schedule-badge" id="news-schedule">每日 08:30 / 20:30（台灣時間）自動更新</span>
+        </div>
+
+        <div class="news-toolbar">
+          <div id="news-category-bar" class="category-bar" role="group" aria-label="新聞主題篩選"></div>
+          <span id="news-count" class="news-count" aria-live="polite">載入新聞中…</span>
+        </div>
+
+        <div id="news-list" class="news-grid"></div>
+
+        <div id="news-expand-wrap" class="news-expand-wrap" hidden>
+          <button type="button" id="news-expand-btn" class="btn-secondary"></button>
+        </div>
+
+        <noscript>
+          <p class="callout">
+            此瀏覽器未啟用 JavaScript，請直接前往 <a href="./news.json">news.json</a> 或 <a href="https://github.com/lokidea/ai-link/blob/main/README.md">GitHub README 新聞專區</a> 瀏覽過去 30 天新聞。
+          </p>
+        </noscript>
       </div>
     </section>
 
