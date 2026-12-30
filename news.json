@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-30T14:23:00+08:00",
+  "updated_at": "2026-12-30T20:32:00+08:00",
   "schedule_label": "每日 08:30 / 20:30（台灣時間）自動更新",
   "window_days": 30,
   "window_start": "2026-11-30",
   "window_end": "2026-12-30",
   "items": [
+    {
+      "id": "2026-12-30-meta-muse-germany-warning",
+      "date": "2026-12-30",
+      "category": "enterprise",
+      "title": "德國消保組織向 Meta 發出正式警告，質疑個人代理 Muse 服務條款轉嫁隱私責任與採購風險",
+      "summary": "德國下薩克森邦消保中心對 Meta 提出正式警告，抨擊個人 AI 代理 Muse 要求用戶自行承擔通訊錄第三方個資授權條款不具法律效力，並質疑預設開啟對話訓練與免除代理代購金融風險之規範。",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Meta-Muse-terms-challenged-in-Germany-What-users-should-know.1491864.0.html",
+      "tags": [
+        "Meta Muse",
+        "歐盟監管",
+        "個資隱私",
+        "AI Agent 治理"
+      ]
+    },
     {
       "id": "2026-12-30-hermes-iphone-app",
       "date": "2026-12-30",
@@ -34,6 +49,21 @@
       ]
     },
     {
+      "id": "2026-12-28-paperclip-auth-bypass",
+      "date": "2026-12-28",
+      "category": "enterprise",
+      "title": "開源多代理編排平台 Paperclip 揭露授權繞過漏洞，可偽造審批並喚醒任意 Agent",
+      "summary": "資安情報機構 VulnCheck 揭露熱門開源 AI Agent 團隊協作平台 Paperclip 存在授權繞過缺陷，攻擊者可偽造 requestedByAgentId 發起審批並透過心跳喚醒指定 Agent，凸顯多代理系統的治理與存取控制挑戰。",
+      "source": "VulnCheck",
+      "url": "https://www.vulncheck.com/advisories/paperclip-paperclipai-server-through-2026.1221.0-authorization-bypass-via-requestedbyagentid",
+      "tags": [
+        "Paperclip",
+        "多代理系統",
+        "資安漏洞",
+        "權限治理"
+      ]
+    },
+    {
       "id": "2026-12-28-grok-bot-outage",
       "date": "2026-12-28",
       "category": "cloud-agent",
@@ -60,6 +90,21 @@
         "Meta Muse",
         "ChatGPT Dots",
         "Amazon"
+      ]
+    },
+    {
+      "id": "2026-12-24-claude-code-2-1-358",
+      "date": "2026-12-24",
+      "category": "open-cli",
+      "title": "Claude Code 釋出 v2.1.358：全面預設 Opus 5.6，並將並行子代理上限調升至 64 個",
+      "summary": "Anthropic 終端工程代理 Claude Code 推出 12 月下旬重大更新，正式將預設模型提升為 Claude Opus 5.6 與 Sonnet 5.6，並行 Subagents 數量上限由 20 個擴充至 64 個，並強化檔案系統沙盒授權防護。",
+      "source": "Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "Claude Code",
+        "Anthropic",
+        "Subagents",
+        "Opus 5.6"
       ]
     },
     {
@@ -143,6 +188,21 @@
         "Claude Duet",
         "Anthropic",
         "Opus 5.6"
+      ]
+    },
+    {
+      "id": "2026-12-17-mcp-swift-sdk-tier-1",
+      "date": "2026-12-17",
+      "category": "protocol",
+      "title": "MCP 官方 Swift SDK 達 Tier 1 評級，由 Apple 共同維護並支援全 Apple 平台",
+      "summary": "Model Context Protocol 宣布官方 Swift SDK 升格為 Tier 1 標準，與 TypeScript、Python、Go 等並列，由 Apple 工程師參與維護並通過 2026-07-28 規範 100% 相容性測試，支援 macOS、iOS 等全生態裝置。",
+      "source": "Model Context Protocol Blog",
+      "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+      "tags": [
+        "MCP",
+        "Swift SDK",
+        "Apple",
+        "開放標準"
       ]
     },
     {

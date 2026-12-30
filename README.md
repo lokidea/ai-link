@@ -10,22 +10,22 @@
 ## 最新動態｜近一個月新聞專區
 
 <!-- NEWS:START -->
-> **滾動收錄區間**：2026-11-30 ～ 2026-12-30（過去 30 天）｜**最後更新**：2026-12-30 14:23 (UTC+8)｜每日 08:30 / 20:30（台灣時間）自動更新
+> **滾動收錄區間**：2026-11-30 ～ 2026-12-30（過去 30 天）｜**最後更新**：2026-12-30 20:32 (UTC+8)｜每日 08:30 / 20:30（台灣時間）自動更新
 
+* `2026-12-30` **【企業與安全治理】[德國消保組織向 Meta 發出正式警告，質疑個人代理 Muse 服務條款轉嫁隱私責任與採購風險](https://www.notebookcheck.net/Meta-Muse-terms-challenged-in-Germany-What-users-should-know.1491864.0.html)**（Notebookcheck）— 德國下薩克森邦消保中心對 Meta 提出正式警告，抨擊個人 AI 代理 Muse 要求用戶自行承擔通訊錄第三方個資授權條款不具法律效力，並質疑預設開啟對話訓練與免除代理代購金融風險之規範。
 * `2026-12-30` **【開源代理與 CLI】[Hermes Agent 推出 iPhone App，支援手機遠端審核工具呼叫與管理 MCP Server](https://www.kbytechnologies.com/news-ai/hermes-agent-iphone-app-approve-tool-calls-manage-api-keys-mcp-servers)**（KB Technologies）— 開源常駐代理 Hermes Agent 行動端已支援直接核准或攔截敏感 Tool Calls，並可在手機端管理自架主機上的 API Keys、MCP Servers 與設定檔，補強開源代理的行動審批體驗。
 * `2026-12-29` **【開源代理與 CLI】[Google Antigravity 新增網頁端遠端分支、互動式 MCP Apps 與外掛跨裝置同步](https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/)**（TestingCatalog）— Google Antigravity 針對個人 Google 帳號釋出網頁對話分支（Remote Forking）、互動式 MCP Apps、跨裝置外掛同步與桌面檔案預覽，搭配同月上線的 Android／iOS 行動版進一步串連多裝置工作流。
+* `2026-12-28` **【企業與安全治理】[開源多代理編排平台 Paperclip 揭露授權繞過漏洞，可偽造審批並喚醒任意 Agent](https://www.vulncheck.com/advisories/paperclip-paperclipai-server-through-2026.1221.0-authorization-bypass-via-requestedbyagentid)**（VulnCheck）— 資安情報機構 VulnCheck 揭露熱門開源 AI Agent 團隊協作平台 Paperclip 存在授權繞過缺陷，攻擊者可偽造 requestedByAgentId 發起審批並透過心跳喚醒指定 Agent，凸顯多代理系統的治理與存取控制挑戰。
 * `2026-12-28` **【雲端個人代理】[SpaceXSI 排除 Grok Bot 與 Grok Build 逾 5 小時服務中斷事件](https://www.zeniteq.com/news/spacexsi-resolves-5-hour-grok-build-and-grok-bot-outage-9tv60s)**（Zeniteq）— 本次異常波及 Grok Bot、Grok Build Automations、Cloud Agents、終端介面與桌面端共六項元件，凸顯過度依賴單一雲端常駐代理執行排程工作時的單點可用性風險。
 * `2026-12-27` **【協定與標準】[Amazon 啟用 Shopping MCP 介面，並傳出與 Meta Muse、OpenAI Dots 洽談串接](https://finance.biggo.com/news/a4314520-5c67-434f-9b59-b46b906a46db)**（BigGo Finance）— Amazon 透過購物導向的 MCP 介面開始對外部 AI 代理開放商品互動能力，並傳出正與 Meta Muse 及 ChatGPT Dots 商談合作，成為大型零售平台從「封鎖爬蟲」轉向「標準化 MCP 授權」的指標事件。
+* `2026-12-24` **【開源代理與 CLI】[Claude Code 釋出 v2.1.358：全面預設 Opus 5.6，並將並行子代理上限調升至 64 個](https://code.claude.com/docs/en/changelog)**（Claude Code Docs）— Anthropic 終端工程代理 Claude Code 推出 12 月下旬重大更新，正式將預設模型提升為 Claude Opus 5.6 與 Sonnet 5.6，並行 Subagents 數量上限由 20 個擴充至 64 個，並強化檔案系統沙盒授權防護。
 * `2026-12-23` **【開源代理與 CLI】[OpenClaw 推出 v2026.12.23 大型版本更新，彙整 69 位貢獻者逾 180 項 PR](https://github.com/openclaw/openclaw/releases)**（OpenClaw / GitHub）— 高人氣開源常駐個人代理 OpenClaw 持續高頻迭代，12 月連發多個穩定性與復原能力修補版本，v2026.12.23 集結 209 筆提交強化長時任務與多通道整合可靠度。
 * `2026-12-23` **【開源代理與 CLI】[Hermes Agent 發布 v1.1.0，新增 Beta Plugin SDK 並最佳化電腦操作流程](https://github.com/NousResearch/hermes-agent/releases)**（NousResearch / GitHub）— Nous Research 釋出 Hermes Agent v1.1.0，縮短 Computer Use 執行步數、推出測試版 Plugin SDK 方便擴充自訂整合，並於 12 月底持續釋出 v1.1.2 Canary 修補更新。
 * `2026-12-22` **【企業與安全治理】[CISA 將 ServiceNow AI 平台漏洞（CVE-2026-138442）列入已知遭利用清單](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog)**（CISA）— 美國網路安全局（CISA）針對 ServiceNow AI Platform 漏洞發布緊急修補警告，凸顯企業在部署高權限跨部門 AI 控制面時，必須同步做好沙盒隔離與快速修補機制。
 * `2026-12-21` **【雲端個人代理】[Meta 發表「Muse Network」，讓不同使用者的個人 AI 代理直接互相溝通](https://finance.biggo.com/news/74830e8e-754b-4292-8d60-c1375a43bb77)**（BigGo Finance）— Meta 推出 Muse Network 支援跨用戶 Muse 代理直接協調行程與資訊，強調聯絡人層級授權、Sentinel 監控 AI 與端對端加密；同日 Muse 亦於 Ray-Ban 智慧眼鏡展開測試。
 * `2026-12-21` **【企業與安全治理】[Google DeepMind 推出即時 AI Agent 安全監護架構，首波導入 Antigravity Auto 模式](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)**（Google DeepMind）— Google DeepMind 發表針對自主代理執行系統指令與瀏覽外部連結的即時安全監督機制，協助在背景自動化與防禦提示詞注入（Prompt Injection）之間取得平衡。
-* `2026-12-21` **【雲端個人代理】[Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6，同步推送至 Claude Duet](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)**（Anthropic）— Anthropic 發布新一代 Opus 5.6 與 Sonnet 5.6 模型，並開放 Pro、Max、Ultra 等訂閱用戶直接在 Claude Duet 設定中切換底層模型與推理強度（Effort Level）。
-* `2026-12-15` **【雲端個人代理】[OpenAI 擴大開放 ChatGPT Plus 領取專屬 @dotmail.com 信箱並可對外聯繫](https://www.slate.co.il/en/news/2026-12-17-chatgpt-dots-email-address-now-on-plus)**（Slate）— 繼 Pro 與 Business 方案於 12/8 率先啟用後，月費 20 美元的 Plus 用戶也可替自己的 Dot 申請專屬信箱，不需授權整個 Gmail 即可轉寄派工，並新增代表用戶寄信聯絡外部對象的能力。
-* `2026-12-10` **【雲端個人代理】[Claude Duet 取消候補開放全球 153 國，Meta Muse 同日正式登台](https://claude.com/resources/articles/claude-duet-waitlist-lifted)**（Anthropic / Claude）— Anthropic 宣布 Claude Duet 走出研究預覽並在台灣等 153 國全面開放（Team 方案於 12/17 預設啟用）；同日 Meta Muse 也在台灣上線並攜手 momo、PChome、蝦皮等 11 家在地夥伴。
 
-*完整 15 則近一個月新聞與互動篩選請見 [AI-Link 線上網頁新聞專區](https://lokidea.github.io/ai-link/#news)。*
+*完整 19 則近一個月新聞與互動篩選請見 [AI-Link 線上網頁新聞專區](https://lokidea.github.io/ai-link/#news)。*
 <!-- NEWS:END -->
 
 ---
