@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+
+  <title>AI-Link｜2026 跨廠商 AI Agent 互連與階層協作生態指南</title>
+  <meta name="description" content="完整彙整 2026 年底讓不同廠商 AI（Claude Duet、ChatGPT Dots、Meta Muse、Grok Bot、Gemini、OpenClaw、Hermes、Claude Code、Codex、Antigravity）互相溝通、建立階層管理與派工的協定、開源專案、App 與企業總控台。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI-Link｜2026 跨廠商 AI Agent 互連與階層協作生態指南">
+  <meta property="og:description" content="一次看懂跨廠商 AI Agent 互通協定（A2A / MCP / ACP）、開源協作 App、企業總控台與終端機編排工具的真實覆蓋度與生態缺口。">
+  <meta property="og:url" content="https://lokidea.github.io/ai-link/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191815'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23faf9f5'%3EAL%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span>AI-Link</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="章節導覽">
+        <a href="#three-worlds">三大世界</a>
+        <a href="#matrix">覆蓋度矩陣</a>
+        <a href="#directory">生態目錄</a>
+        <a href="#market-gap">市場斷層</a>
+        <a href="#playbook">實務建議</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="share-btn-header" data-copy-share>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M10.5 2.5h3v3M6.5 9.5l7-7M13 8.5v4a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-label-desktop">分享連結</span>
+          <span class="visually-hidden">複製本頁分享連結</span>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/lokidea/ai-link" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span class="btn-label-desktop">GitHub</span>
+          <span class="visually-hidden">開啟 lokidea/ai-link GitHub 儲存庫</span>
+        </a>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle">
+          <span class="icon-to-dark">
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="visually-hidden">切換至深色模式</span>
+          </span>
+          <span class="icon-to-light">
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="8" cy="8" r="3"/>
+              <path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9" stroke-linecap="round"/>
+            </svg>
+            <span class="visually-hidden">切換至淺色模式</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <span class="hero-meta-tag">ECOSYSTEM FIELD GUIDE · 2026</span>
+          <span>最後更新：2026 年 12 月 30 日</span>
+          <span>繁體中文公開彙整</span>
+        </div>
+
+        <h1 id="main-heading" tabindex="-1">2026 跨廠商 AI Agent 互連與階層協作生態指南</h1>
+
+        <p class="hero-lead">
+          想讓手邊不同廠商的 AI——從雲端常駐代理（<code>Claude Duet</code>、<code>ChatGPT Dots</code>、<code>Meta Muse</code>、<code>Grok Bot</code>、<code>Gemini Agent</code>）、開源常駐代理（<code>OpenClaw</code>、<code>Hermes</code>），到本機 Coding CLI（<code>Claude Code</code>、<code>Codex</code>、<code>Antigravity</code>）——互相溝通、自由排階層與派工，目前到底有哪些現成協定、開源專案、App 與企業平台？這頁幫你一次攤開現況與真實邊界。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#matrix" class="btn-primary">先看整合覆蓋度矩陣</a>
+          <a href="#directory" class="btn-secondary">探索 30+ 互動專案目錄</a>
+        </div>
+
+        <div class="summary-strip" aria-label="本指南收錄統計">
+          <div class="stat-item">
+            <span class="stat-num">3 類</span>
+            <span class="stat-label">開放度截然不同的 Agent 世界</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">5 項</span>
+            <span class="stat-label">核心通訊與傳輸標準（A2A / MCP / ACP…）</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">開源專案、成品 App 與企業總控台</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">C端 ＋ B端</span>
+            <span class="stat-label">涵蓋個人桌面、SaaS、終端機與大型企業</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Three Worlds -->
+    <section id="three-worlds" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / REALITY CHECK</span>
+          <h2>為什麼「把所有 AI 拉來自由組隊」還沒有完美神器？</h2>
+          <p>
+            實務上想讓各家 AI 自由排列階層、互相對話與派工，會先撞到三個開放程度完全不同的生態層。理解這道界線，就能馬上判斷該用哪類工具。
+          </p>
+        </div>
+
+        <div class="worlds-grid">
+          <article class="world-card">
+            <div class="world-card-top">
+              <span class="world-num">WORLD 01</span>
+              <span class="openness-badge openness-closed">封閉圍牆花園</span>
+            </div>
+            <h3>大廠雲端常駐個人 Agent</h3>
+            <ul class="pill-list" role="list" aria-label="代表產品">
+              <li>Claude Duet</li>
+              <li>ChatGPT Dots</li>
+              <li>Meta Muse</li>
+              <li>Grok Bot</li>
+              <li>Gemini Agent</li>
+            </ul>
+            <p>
+              2026 下半年各大廠推出的背景常駐個人代理。它們願意透過 MCP、Slack、Teams 或專屬信箱（如 <code>@dotmail.com</code>）呼叫外部工具，但<strong>不開放標準 API 或 A2A 讓第三方平台遙控、排階層或讓彼此自動開會</strong>。
+            </p>
+          </article>
+
+          <article class="world-card">
+            <div class="world-card-top">
+              <span class="world-num">WORLD 02</span>
+              <span class="openness-badge openness-open">高度開放可自架</span>
+            </div>
+            <h3>開源常駐個人 Agent</h3>
+            <ul class="pill-list" role="list" aria-label="代表產品">
+              <li>OpenClaw</li>
+              <li>Hermes Agent</li>
+            </ul>
+            <p>
+              可自行部署於本機或雲端，具備完整的 Gateway、MCP、技能擴充與多通訊軟體接入能力，非常容易被納入統一的階層控制面或透過 A2A 閘道器與外部代理互通。
+            </p>
+          </article>
+
+          <article class="world-card">
+            <div class="world-card-top">
+              <span class="world-num">WORLD 03</span>
+              <span class="openness-badge openness-open">介面明確易編排</span>
+            </div>
+            <h3>本機／雲端 Coding CLI</h3>
+            <ul class="pill-list" role="list" aria-label="代表產品">
+              <li>Claude Code</li>
+              <li>Codex</li>
+              <li>Antigravity</li>
+              <li>OpenCode</li>
+              <li>Cursor CLI</li>
+            </ul>
+            <p>
+              提供 CLI、Hooks、MCP、ACP 與 App Server 等標準化介面。目前社群已經有大量極度成熟的視覺化組織圖、看板與多代理接力工具可以將它們自由混編。
+            </p>
+          </article>
+        </div>
+
+        <aside class="callout" aria-label="核心現況結論">
+          <h3 class="callout-title">一句話看懂 2026 年底現況</h3>
+          <p>
+            <strong>「開源代理（OpenClaw / Hermes）＋ 各家 CLI（Claude Code / Codex / Antigravity）」這半邊</strong>已經有 Paperclip、AionUi 等成熟產品可以自由畫組織圖、控預算與派工；但只要想把<strong>大廠封閉雲端代理（Duet / Dots / Muse / Grok Bot / Gemini）</strong>也拉進來一起管，目前只有早期社群專案靠「沙盒瀏覽器登入態」、「共用 MCP 群聊房」或「Slack / Email 橋接」硬打通，離零痛點還有一段距離。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Coverage Matrix -->
+    <section id="matrix" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / COVERAGE MATRIX</span>
+          <h2>最接近「全跨廠商自由協作」的 6 款工具實測對照</h2>
+          <p>
+            直接對照你點名的三類 Agent 覆蓋範圍與階層管理能力，避免選錯方向白忙一場。
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="matrix-caption">跨三類 Agent 整合平台能力與覆蓋度比較表（截至 2026 年 12 月）</caption>
+            <thead>
+              <tr>
+                <th scope="col">產品／開源專案</th>
+                <th scope="col">雲端個人代理<small>Duet / Dots / Muse / Grok Bot / Gemini</small></th>
+                <th scope="col">開源常駐代理<small>OpenClaw / Hermes</small></th>
+                <th scope="col">Coding CLI<small>Claude Code / Codex / Antigravity</small></th>
+                <th scope="col">階層管理與自由派工</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">Paperclip</a>
+                  <span class="cell-note">Web / 手機 · ~125k ★</span>
+                </th>
+                <td data-label="雲端個人代理">
+                  <span class="status-chip status-no">✕ 未支援</span>
+                  <span class="cell-note">受限大廠封閉無遙控 API</span>
+                </td>
+                <td data-label="開源常駐代理">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">OpenClaw、Hermes + Gateway</span>
+                </td>
+                <td data-label="Coding CLI">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">Claude Code、Codex、Antigravity 等</span>
+                </td>
+                <td data-label="階層管理與自由派工">
+                  <span class="status-chip status-yes">★ 完整組織圖</span>
+                  <span class="cell-note">Org Chart、預算上限、審批閘門</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://github.com/iOfficeAI/AionUi" target="_blank" rel="noopener noreferrer">AionUi</a>
+                  <span class="cell-note">桌面 App + IM · ~35k ★</span>
+                </th>
+                <td data-label="雲端個人代理">
+                  <span class="status-chip status-no">✕ 未支援</span>
+                  <span class="cell-note">專注本機與 API 模型</span>
+                </td>
+                <td data-label="開源常駐代理">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">OpenClaw、Hermes</span>
+                </td>
+                <td data-label="Coding CLI">
+                  <span class="status-chip status-yes">✓ 多數支援</span>
+                  <span class="cell-note">Claude Code、Codex、20+ CLI</span>
+                </td>
+                <td data-label="階層管理與自由派工">
+                  <span class="status-chip status-partial">△ 組隊協作</span>
+                  <span class="cell-note">24/7 Cowork、排程、IM 遠端操作</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://github.com/qybaihe/botark" target="_blank" rel="noopener noreferrer">BotArk</a>
+                  <span class="cell-note">原生桌面 App · ~475 ★</span>
+                </th>
+                <td data-label="雲端個人代理">
+                  <span class="status-chip status-partial">△ 多數支援</span>
+                  <span class="cell-note">Dots、Muse、Grok Bot、Gemini（走登入態）</span>
+                </td>
+                <td data-label="開源常駐代理">
+                  <span class="status-chip status-partial">△ Hermes</span>
+                  <span class="cell-note">支援 Hermes，尚未整合 OpenClaw</span>
+                </td>
+                <td data-label="Coding CLI">
+                  <span class="status-chip status-partial">△ 部分支援</span>
+                  <span class="cell-note">支援 Google Antigravity 與 Dispatch MCP</span>
+                </td>
+                <td data-label="階層管理與自由派工">
+                  <span class="status-chip status-partial">△ 同室協作</span>
+                  <span class="cell-note">多 Agent 協作室自動交接，無完整組織圖</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://github.com/beyondworks/aigit" target="_blank" rel="noopener noreferrer">AIGIT</a>
+                  <span class="cell-note">本機 Web 群聊 · ~252 ★</span>
+                </th>
+                <td data-label="雲端個人代理">
+                  <span class="status-chip status-partial">△ 部分支援</span>
+                  <span class="cell-note">ChatGPT Dots、Meta Muse</span>
+                </td>
+                <td data-label="開源常駐代理">
+                  <span class="status-chip status-no">✕ 未原生支援</span>
+                  <span class="cell-note">偏 Coding 與桌面代理</span>
+                </td>
+                <td data-label="Coding CLI">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">Claude Code、Codex、Antigravity、Orca</span>
+                </td>
+                <td data-label="階層管理與自由派工">
+                  <span class="status-chip status-partial">△ 扁平群聊</span>
+                  <span class="cell-note">靠 @ 互相對話交接，無階層審批</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://github.com/reason-machines/reason-network" target="_blank" rel="noopener noreferrer">Reason Network</a>
+                  <span class="cell-note">P2P 加密網 · ~1.9k ★</span>
+                </th>
+                <td data-label="雲端個人代理">
+                  <span class="status-chip status-partial">△ 透過 MCP</span>
+                  <span class="cell-note">Grok Bot、Muse、ChatGPT 可連入</span>
+                </td>
+                <td data-label="開源常駐代理">
+                  <span class="status-chip status-no">✕ 非主打</span>
+                  <span class="cell-note">可透過 MCP 間接互連</span>
+                </td>
+                <td data-label="Coding CLI">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">跨電腦互傳訊息，端對端加密</span>
+                </td>
+                <td data-label="階層管理與自由派工">
+                  <span class="status-chip status-no">✕ 純通訊層</span>
+                  <span class="cell-note">無視覺組織圖或簽核流程</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://github.com/sno-ai/sno-station" target="_blank" rel="noopener noreferrer">Sno Station</a>
+                  <span class="cell-note">本機長駐小隊 · ~1k ★</span>
+                </th>
+                <td data-label="雲端個人代理">
+                  <span class="status-chip status-no">✕ 未支援</span>
+                  <span class="cell-note">專攻本地長駐開發隊伍</span>
+                </td>
+                <td data-label="開源常駐代理">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">OpenClaw、Hermes</span>
+                </td>
+                <td data-label="Coding CLI">
+                  <span class="status-chip status-yes">✓ 全支援</span>
+                  <span class="cell-note">Claude Code、Codex、Antigravity、Cursor</span>
+                </td>
+                <td data-label="階層管理與自由派工">
+                  <span class="status-chip status-partial">△ 接力互審</span>
+                  <span class="cell-note">共用記憶與收件匣，額度耗盡自動換棒</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Directory -->
+    <section id="directory" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 / INTERACTIVE DIRECTORY</span>
+          <h2>完整生態地圖：協定、跨網、成品 App、企業總控台與 CLI 工具</h2>
+          <p>
+            依使用角色、關鍵字（例如 <code>A2A</code>、<code>Grok Bot</code>、<code>Hermes</code>、<code>Ollama</code>、<code>Org Chart</code>）或部署需求即時篩選，每筆均附上真實限制說明。
+          </p>
+        </div>
+
+        <div class="directory-controls" role="search" aria-label="篩選專案目錄">
+          <div class="controls-top">
+            <div class="search-field">
+              <label for="directory-search">搜尋專案名稱、支援的 AI 工具或關鍵字</label>
+              <div class="search-input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="7" cy="7" r="4.8"/>
+                  <path d="M10.7 10.7 14 14" stroke-linecap="round"/>
+                </svg>
+                <input
+                  id="directory-search"
+                  type="search"
+                  placeholder="例如：Hermes、Grok Bot、A2A、地端、Org Chart…"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="filter-toggles">
+              <label class="check-toggle">
+                <input type="checkbox" id="filter-hierarchy">
+                <span>支援階層／派工</span>
+              </label>
+              <label class="check-toggle">
+                <input type="checkbox" id="filter-selfhost">
+                <span>可地端／自架</span>
+              </label>
+              <label class="check-toggle">
+                <input type="checkbox" id="filter-opensource">
+                <span>僅看開源專案</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="category-bar" class="category-bar" role="group" aria-label="分類篩選"></div>
+        </div>
+
+        <div class="directory-status">
+          <span id="result-count" aria-live="polite">載入目錄中…</span>
+          <button type="button" id="reset-filters" class="reset-btn" hidden>重設所有條件</button>
+        </div>
+
+        <div id="project-grid" class="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Market Gap -->
+    <section id="market-gap" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 / LANDSCAPE GAP</span>
+          <h2>B 端大企業 vs C 端個人／中小團隊：一眼看清市場斷層</h2>
+          <p>
+            大型企業與一般使用者面對的是截然不同的工具成熟度，這也是目前新創與開源專案最值得關注的空白地帶。
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="gap-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="gap-caption">不同客群在跨廠商 Agent 整合與階層派工上的現況與痛點</caption>
+            <thead>
+              <tr>
+                <th scope="col">目標客群</th>
+                <th scope="col">代表解方</th>
+                <th scope="col">已經做得很好的部分</th>
+                <th scope="col">目前最大的缺口與痛點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">大型企業（B 端）</th>
+                <td data-label="代表解方">IBM watsonx、ServiceNow Control Tower、Workday ASOR、Microsoft Agent 365、Google Gemini Enterprise、UiPath Maestro</td>
+                <td data-label="已經做得很好的部分">透過 <code>A2A</code> + <code>MCP</code> 跨廠商納管、企業身份（Entra / IAM）、稽核日誌與人工簽核流都已商品化。</td>
+                <td data-label="目前最大的缺口與痛點">授權費用與導入成本高昂，且多數深度綁定既有大廠雲端或 ERP / CRM 生態，中小團隊用不起。</td>
+              </tr>
+              <tr>
+                <th scope="row">非技術中小團隊（SaaS）</th>
+                <td data-label="代表解方">Relevance AI、Taskade、Lindy、Glean、Dust、StackAI、Dify / n8n</td>
+                <td data-label="已經做得很好的部分">零程式碼介面直覺、能快速建立角色團隊並串接 Slack、Gmail、CRM 與 100+ 常見 SaaS 工具。</td>
+                <td data-label="目前最大的缺口與痛點">多數僅在「平台內部」切換不同家 LLM API 演角色，無法直接指揮你外部獨立訂閱的成品 Agent。</td>
+              </tr>
+              <tr>
+                <th scope="row">進階個人／技術團隊</th>
+                <td data-label="代表解方">Paperclip、AionUi、Orca、BotArk、AIGIT、Gas Town、AWS CAO</td>
+                <td data-label="已經做得很好的部分"><code>OpenClaw</code>、<code>Hermes</code> 與各大 Coding CLI 的階層編排、Worktree 隔離與額度接力已經非常強大。</td>
+                <td data-label="目前最大的缺口與痛點">要同時穩定納管大廠封閉個人代理（Duet / Dots / Muse / Grok Bot）並做到視覺化階層管理，仍高度碎片化。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Practical Playbook -->
+    <section id="playbook" class="section" tabindex="-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 / PRACTICAL PLAYBOOK</span>
+          <h2>實務落地與架構避坑建議</h2>
+          <p>
+            無論你是想今天就搭一套可用的多廠商 AI 團隊，或是正評估打造自己的跨代理整合工具，這三條經驗能幫你省下大量試錯成本。
+          </p>
+        </div>
+
+        <div class="playbook-grid">
+          <article class="playbook-card">
+            <span class="playbook-step">PLAYBOOK 01</span>
+            <h3>現在就能跑的務實混合架構</h3>
+            <p>
+              用 <strong>Paperclip</strong> 或 <strong>AionUi</strong> 當核心總管，編排 <code>OpenClaw + Hermes + Claude Code / Codex / Antigravity</code> 負責重度執行與程式／研究工作；再透過 <strong>Slack 頻道、共用 MCP Server 或專屬信箱（如 <code>@dotmail.com</code>）</strong>，把 <code>Claude Duet</code>、<code>ChatGPT Dots</code>、<code>Grok Bot</code> 接成外部協作窗口。
+            </p>
+          </article>
+
+          <article class="playbook-card">
+            <span class="playbook-step">PLAYBOOK 02</span>
+            <h3>階層控制在 2～3 層最穩</h3>
+            <p>
+              社群實戰（包含 Gas Town、Overstory 與 Shogun 生態）的普遍共識：<strong>規劃派工者 → 專職執行者 → 獨立審查者</strong> 是最穩定的甜區。層級疊太深只會放大上下文失真與 Token 費用；讓不同廠商分別負責「實作」與「獨立審查」，效果遠勝盲目堆砌十幾個同質 Agent。
+            </p>
+          </article>
+
+          <article class="playbook-card">
+            <span class="playbook-step">PLAYBOOK 03</span>
+            <h3>自建產品的真正勝負點</h3>
+            <p>
+              在個人與中小團隊市場，「統一串起雲端常駐個人代理＋開源代理＋本地 CLI 的視覺化階層平台」確實是顯著空白。但勝負不在前端介面，而在<strong>如何以穩定、合規的方式橋接封閉雲端代理</strong>（走官方 MCP / IM / Email 協議橋接，避開脆弱的瀏覽器自動化與封號風險）。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AI-Link</strong> · 2026 跨廠商 AI Agent 互連與階層協作生態指南 · 整理於 2026-12-30
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/lokidea/ai-link" target="_blank" rel="noopener noreferrer">GitHub 儲存庫</a>
+        <a href="https://github.com/lokidea/ai-link/blob/main/README.md" target="_blank" rel="noopener noreferrer">Markdown 完整版</a>
+        <a href="#top">回到頂部</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
