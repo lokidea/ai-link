@@ -1397,12 +1397,130 @@ code {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1.25rem;
 }
 
 .footer-links a {
   color: var(--text);
   font-weight: 500;
+}
+
+.footer-bottom-corner {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+
+.archive-corner-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+
+.archive-corner-link:hover,
+.archive-corner-link:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Weekly Community Pulse Block */
+.pulse-block {
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.pulse-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.pulse-head h3 {
+  margin: 0;
+  font-size: 1.06rem;
+}
+
+.pulse-date {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .pulse-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pulse-item {
+  min-width: 0;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.pulse-item h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.pulse-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Hidden Archive Page & Snapshot Banner */
+.archive-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.archive-banner {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.archive-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.6rem;
+}
+
+.archive-banner-links a {
+  color: var(--warn);
+  font-weight: 700;
 }
 
 .toast {
@@ -1433,6 +1551,8 @@ code {
   .world-card,
   .project-card,
   .playbook-card,
+  .pulse-block,
+  .pulse-item,
   .news-card,
   .news-meta-bar,
   .directory-controls,
