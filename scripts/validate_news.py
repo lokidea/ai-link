@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Validate news.json, enforce the rolling 30-day window (Asia/Taipei), and sync README.md."""
+"""Validate news.json, enforce the rolling 30-day window (Asia/Taipei),
+automatically archive expired or removed items to archives/news/data.json,
+and sync README.md."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -13,6 +16,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Asia/Taipei")
 ROOT = Path(__file__).resolve().parent.parent
 NEWS_PATH = ROOT / "news.json"
+NEWS_ARCHIVE_PATH = ROOT / "archives" / "news" / "data.json"
 README_PATH = ROOT / "README.md"
 
 VALID_CATEGORIES = {
@@ -27,11 +31,16 @@ NEWS_END_MARKER = "<!-- NEWS:END -->"
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Validate and sync ai-link news.json")
+    parser = argparse.ArgumentParser(description="Validate, archive expired/removed items, and sync ai-link news.json")
     parser.add_argument(
         "--prune",
         action="store_true",
-        help="Prune items older than window_days from today (Asia/Taipei), sort newest first, and refresh timestamps",
+        help="Archive items older than window_days (or removed from HEAD:news.json) into archives/news/data.json, sort newest first, and refresh timestamps",
+    )
+    parser.add_argument(
+        "--no-git-diff",
+        action="store_true",
+        help="When pruning, skip comparing against git HEAD:news.json for manually removed items",
     )
     parser.add_argument(
         "--sync-readme",
@@ -41,20 +50,103 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_news() -> dict:
-    with NEWS_PATH.open("r", encoding="utf-8") as f:
+def load_json(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def save_news(data: dict) -> None:
-    with NEWS_PATH.open("w", encoding="utf-8") as f:
+def save_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
 
-def validate_and_process(data: dict, prune: bool) -> list[str]:
+def load_head_news_items() -> list[dict]:
+    """Read previously committed news.json items from git HEAD so manually removed items are also archived."""
+    try:
+        res = subprocess.run(
+            ["git", "show", "HEAD:news.json"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0 or not res.stdout.strip():
+            return []
+        head_data = json.loads(res.stdout)
+        items = head_data.get("items")
+        return items if isinstance(items, list) else []
+    except Exception:
+        return []
+
+
+def merge_into_news_archive(newly_archived: list[dict], now_iso: str) -> tuple[int, int]:
+    """Merge expired/removed items into archives/news/data.json without duplicates."""
+    archive_data = {"updated_at": now_iso, "items": []}
+    if NEWS_ARCHIVE_PATH.is_file():
+        archive_data = load_json(NEWS_ARCHIVE_PATH)
+        if not isinstance(archive_data.get("items"), list):
+            archive_data["items"] = []
+
+    existing = archive_data["items"]
+    seen_ids = {str(x.get("id", "")).strip() for x in existing}
+    seen_urls = {str(x.get("url", "")).strip() for x in existing}
+
+    added = 0
+    for item in newly_archived:
+        item_id = str(item.get("id", "")).strip()
+        item_url = str(item.get("url", "")).strip()
+        if not item_id or not item_url:
+            continue
+        if item_id in seen_ids or item_url in seen_urls:
+            continue
+        record = dict(item)
+        record.setdefault("archived_at", now_iso)
+        record.setdefault("archive_reason", "expired_30d")
+        existing.append(record)
+        seen_ids.add(item_id)
+        seen_urls.add(item_url)
+        added += 1
+
+    if added > 0:
+        existing.sort(key=lambda x: (str(x.get("date", "")), str(x.get("id", ""))), reverse=True)
+        archive_data["items"] = existing
+        archive_data["updated_at"] = now_iso
+        save_json(NEWS_ARCHIVE_PATH, archive_data)
+
+    return added, len(existing)
+
+
+def validate_archive_file() -> list[str]:
+    if not NEWS_ARCHIVE_PATH.is_file():
+        return []
+    errors: list[str] = []
+    try:
+        archive_data = load_json(NEWS_ARCHIVE_PATH)
+    except Exception as exc:
+        return [f"archives/news/data.json invalid JSON: {exc}"]
+    items = archive_data.get("items")
+    if not isinstance(items, list):
+        return ["archives/news/data.json 'items' must be a list"]
+    seen_ids: set[str] = set()
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            errors.append(f"archive items[{idx}] must be an object")
+            continue
+        item_id = str(item.get("id", "")).strip()
+        if not item_id:
+            errors.append(f"archive items[{idx}] missing id")
+        elif item_id in seen_ids:
+            errors.append(f"archive items[{idx}] duplicate id '{item_id}'")
+        seen_ids.add(item_id)
+    return errors
+
+
+def validate_and_process(data: dict, prune: bool, use_git_diff: bool) -> tuple[list[str], int, int]:
     errors: list[str] = []
     now_tpe = datetime.now(TZ)
+    now_iso = now_tpe.replace(second=0, microsecond=0).isoformat()
     today = now_tpe.date()
 
     window_days = int(data.get("window_days", 30))
@@ -67,11 +159,12 @@ def validate_and_process(data: dict, prune: bool) -> list[str]:
     items = data.get("items")
     if not isinstance(items, list) or len(items) == 0:
         errors.append("items must be a non-empty list")
-        return errors
+        return errors, 0, 0
 
     seen_ids: set[str] = set()
     seen_urls: set[str] = set()
     kept_items: list[dict] = []
+    to_archive: list[dict] = []
 
     for idx, item in enumerate(items):
         prefix = f"items[{idx}]"
@@ -117,6 +210,10 @@ def validate_and_process(data: dict, prune: bool) -> list[str]:
 
         if parsed_date < cutoff_date:
             if prune:
+                archived_copy = dict(item)
+                archived_copy["archived_at"] = now_iso
+                archived_copy["archive_reason"] = "expired_30d"
+                to_archive.append(archived_copy)
                 continue
             errors.append(
                 f"{prefix} date '{item_date_raw}' is older than {window_days}-day window (cutoff {cutoff_date.isoformat()})"
@@ -124,19 +221,56 @@ def validate_and_process(data: dict, prune: bool) -> list[str]:
 
         kept_items.append(item)
 
+    archived_added = 0
+    archive_total = 0
+
     if prune:
+        if use_git_diff:
+            active_ids = {str(x.get("id", "")).strip() for x in kept_items}
+            active_urls = {str(x.get("url", "")).strip() for x in kept_items}
+            expired_ids = {str(x.get("id", "")).strip() for x in to_archive}
+            expired_urls = {str(x.get("url", "")).strip() for x in to_archive}
+
+            for old_item in load_head_news_items():
+                if not isinstance(old_item, dict):
+                    continue
+                old_id = str(old_item.get("id", "")).strip()
+                old_url = str(old_item.get("url", "")).strip()
+                if old_id in active_ids or old_url in active_urls:
+                    continue
+                if old_id in expired_ids or old_url in expired_urls:
+                    continue
+                removed_copy = dict(old_item)
+                removed_copy["archived_at"] = now_iso
+                try:
+                    old_date = date.fromisoformat(str(old_item.get("date", "")).strip())
+                    removed_copy["archive_reason"] = (
+                        "expired_30d" if old_date < cutoff_date else "removed_from_live"
+                    )
+                except ValueError:
+                    removed_copy["archive_reason"] = "removed_from_live"
+                to_archive.append(removed_copy)
+
+        if to_archive:
+            archived_added, archive_total = merge_into_news_archive(to_archive, now_iso)
+        elif NEWS_ARCHIVE_PATH.is_file():
+            archive_total = len(load_json(NEWS_ARCHIVE_PATH).get("items", []))
+
         kept_items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
         data["items"] = kept_items
         data["window_start"] = cutoff_date.isoformat()
         data["window_end"] = today.isoformat()
-        data["updated_at"] = now_tpe.replace(second=0, microsecond=0).isoformat()
-        save_news(data)
+        data["updated_at"] = now_iso
+        save_json(NEWS_PATH, data)
     else:
         dates = [item["date"] for item in kept_items]
         if dates != sorted(dates, reverse=True):
             errors.append("items must be sorted newest-first by date")
+        if NEWS_ARCHIVE_PATH.is_file():
+            archive_total = len(load_json(NEWS_ARCHIVE_PATH).get("items", []))
 
-    return errors
+    errors.extend(validate_archive_file())
+    return errors, archived_added, archive_total
 
 
 def sync_readme(data: dict) -> None:
@@ -178,8 +312,12 @@ def sync_readme(data: dict) -> None:
 
 def main() -> int:
     args = parse_args()
-    data = load_news()
-    errors = validate_and_process(data, prune=args.prune)
+    data = load_json(NEWS_PATH)
+    errors, archived_added, archive_total = validate_and_process(
+        data,
+        prune=args.prune,
+        use_git_diff=not args.no_git_diff,
+    )
 
     if errors:
         print("Validation failed:", file=sys.stderr)
@@ -191,9 +329,16 @@ def main() -> int:
         sync_readme(data)
         print(f"Synced README.md with {len(data['items'])} news items.")
 
+    if archived_added > 0:
+        print(
+            f"Archived {archived_added} removed/expired item(s) -> "
+            f"archives/news/data.json (total archived: {archive_total})."
+        )
+
     print(
-        f"OK: {len(data['items'])} valid news items "
-        f"({data['window_start']} to {data['window_end']}, updated {data['updated_at']})."
+        f"OK: {len(data['items'])} active news items "
+        f"({data['window_start']} to {data['window_end']}, updated {data['updated_at']}); "
+        f"{archive_total} archived."
     )
     return 0
 

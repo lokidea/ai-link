@@ -423,6 +423,19 @@ code {
   }
 }
 
+@media (max-width: 520px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .icon-btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+  }
+}
+
 /* ==========================================================================
    Hero Section
    ========================================================================== */
@@ -1408,10 +1421,20 @@ code {
 
 .footer-bottom-corner {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.5rem;
   margin-top: 1.15rem;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--border);
+}
+
+.archive-corner-sep {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  opacity: 0.5;
 }
 
 .archive-corner-link {
@@ -1428,6 +1451,40 @@ code {
   opacity: 1;
   color: var(--accent);
   text-decoration: underline;
+}
+
+.select-field {
+  flex: 0 1 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.select-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.select-field select {
+  min-block-size: 42px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.news-archived-note {
+  margin: 0.25rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
 }
 
 /* Weekly Community Pulse Block */

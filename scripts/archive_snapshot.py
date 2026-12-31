@@ -64,7 +64,8 @@ def inject_archive_banner(html: str, snap_id: str, label: str) -> str:
     )
     html = re.sub(r"<body([^>]*)>", rf"<body\1>{banner}", html, count=1)
 
-    # Point footer archive link back to ../ inside snapshot
+    # Point footer archive links back to ../news/ and ../ inside snapshot
+    html = html.replace('href="./archives/news/"', 'href="../news/"')
     html = html.replace('href="./archives/"', 'href="../"')
     return html
 
