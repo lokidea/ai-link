@@ -1,10 +1,26 @@
 {
-  "updated_at": "2026-12-31T08:33:00+08:00",
+  "updated_at": "2026-12-31T20:32:00+08:00",
   "schedule_label": "每日 08:30 / 20:30（台灣時間）自動更新",
   "window_days": 30,
   "window_start": "2026-12-01",
   "window_end": "2026-12-31",
   "items": [
+    {
+      "id": "2026-12-31-artex-cve-rce",
+      "date": "2026-12-31",
+      "category": "enterprise",
+      "title": "AI 代理滲透測試平台 BaaRai ARTEX 揭露 RCE 與指令解析繞過高危漏洞（CVE-2026-162826 / CVE-2026-162824）",
+      "summary": "安全機構與 NIST 揭露 BaaRai ARTEX 自託管代理平台 0.7.2 存在共享瀏覽器遠端程式碼執行（RCE）漏洞（CVE-2026-162826）及 sg/tmux 命令行解析不完全導致的限制繞過漏洞（CVE-2026-162824），官方已於 0.7.3 緊急修補。",
+      "source": "NIST NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826",
+      "tags": [
+        "ARTEX",
+        "CVE",
+        "RCE",
+        "AI Security",
+        "Vulnerability"
+      ]
+    },
     {
       "id": "2026-12-30-meta-muse-germany-warning",
       "date": "2026-12-30",
@@ -138,6 +154,22 @@
       ]
     },
     {
+      "id": "2026-12-24-quarkus-mcp-cve-hijacking",
+      "date": "2026-12-24",
+      "category": "protocol",
+      "title": "Quarkus MCP Server 擴充套件揭露通知流串接劫持漏洞（CVE-2026-157950）",
+      "summary": "NIST NVD 與 Red Hat 揭露 Quarkus MCP（Model Context Protocol）Server 擴充套件在 HTTP 傳輸實現中存在漏洞，其暫態通知連線採用可預測序號且欠缺所有權校驗，可能導致攻擊者攔截或終止其他用戶的 MCP 通知資料流。",
+      "source": "NIST NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157950",
+      "tags": [
+        "MCP",
+        "Quarkus",
+        "CVE",
+        "Protocol Security",
+        "Vulnerability"
+      ]
+    },
+    {
       "id": "2026-12-24-claude-code-2-1-358",
       "date": "2026-12-24",
       "category": "open-cli",
@@ -266,6 +298,22 @@
       ]
     },
     {
+      "id": "2026-12-17-gemini-enterprise-a2a",
+      "date": "2026-12-17",
+      "category": "enterprise",
+      "title": "Google Cloud 發表 Gemini Enterprise 託管 A2A 代理端點，跨系統調用兼具 IAM 治理",
+      "summary": "Google Developers Blog 發布技術指南，說明 Gemini Enterprise 為自訂 ADK 與 Workflow Builder 代理提供原生託管的 A2A 0.3.0（HTTP+JSON）協定代理端點，使 ServiceNow、Slack 及外部多代理編排架構無須繞過存取控制即可直接調用企業代理。",
+      "source": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "tags": [
+        "Google Cloud",
+        "Gemini",
+        "A2A",
+        "Enterprise",
+        "Multi-Agent"
+      ]
+    },
+    {
       "id": "2026-12-15-openai-dotmail-plus",
       "date": "2026-12-15",
       "category": "cloud-agent",
@@ -320,20 +368,6 @@
         "MCP",
         "A2A",
         "開放標準"
-      ]
-    },
-    {
-      "id": "2026-12-02-openai-dots-plus-global",
-      "date": "2026-12-02",
-      "category": "cloud-agent",
-      "title": "OpenAI 將 ChatGPT Dots 全面下放至全球 ChatGPT Plus 用戶",
-      "summary": "OpenAI 宣布背景常駐代理 ChatGPT Dots 不再只限高價 Pro／Business 方案，擴大開放至全球 Plus 訂閱戶（含台灣與歐洲），讓個人雲端常駐代理跨入主流訂閱門檻。",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
-      "tags": [
-        "ChatGPT Dots",
-        "OpenAI",
-        "Plus"
       ]
     }
   ]
