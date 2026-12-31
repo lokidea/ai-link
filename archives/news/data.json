@@ -1,4 +1,21 @@
 {
-  "updated_at": "2026-12-31T13:20:00+08:00",
-  "items": []
+  "updated_at": "2026-12-31T20:32:00+08:00",
+  "items": [
+    {
+      "id": "2026-12-02-openai-dots-plus-global",
+      "date": "2026-12-02",
+      "category": "cloud-agent",
+      "title": "OpenAI 將 ChatGPT Dots 全面下放至全球 ChatGPT Plus 用戶",
+      "summary": "OpenAI 宣布背景常駐代理 ChatGPT Dots 不再只限高價 Pro／Business 方案，擴大開放至全球 Plus 訂閱戶（含台灣與歐洲），讓個人雲端常駐代理跨入主流訂閱門檻。",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "tags": [
+        "ChatGPT Dots",
+        "OpenAI",
+        "Plus"
+      ],
+      "archived_at": "2026-12-31T20:32:00+08:00",
+      "archive_reason": "removed_from_live"
+    }
+  ]
 }
