@@ -1,6 +1,23 @@
 {
-  "updated_at": "2027-01-01T08:33:00+08:00",
+  "updated_at": "2027-01-01T20:34:00+08:00",
   "items": [
+    {
+      "id": "2026-12-27-amazon-shopping-mcp",
+      "date": "2026-12-27",
+      "category": "protocol",
+      "title": "Amazon 啟用 Shopping MCP 介面，並傳出與 Meta Muse、OpenAI Dots 洽談串接",
+      "summary": "Amazon 透過購物導向的 MCP 介面開始對外部 AI 代理開放商品互動能力，並傳出正與 Meta Muse 及 ChatGPT Dots 商談合作，成為大型零售平台從「封鎖爬蟲」轉向「標準化 MCP 授權」的指標事件。",
+      "source": "BigGo Finance",
+      "url": "https://finance.biggo.com/news/a4314520-5c67-434f-9b59-b46b906a46db",
+      "tags": [
+        "MCP",
+        "Meta Muse",
+        "ChatGPT Dots",
+        "Amazon"
+      ],
+      "archived_at": "2027-01-01T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
     {
       "id": "2026-12-23-openclaw-v2026-12-23",
       "date": "2026-12-23",
@@ -14,6 +31,57 @@
         "開源常駐代理"
       ],
       "archived_at": "2027-01-01T08:33:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-17-mcp-swift-sdk-tier-1",
+      "date": "2026-12-17",
+      "category": "protocol",
+      "title": "MCP 官方 Swift SDK 達 Tier 1 評級，由 Apple 共同維護並支援全 Apple 平台",
+      "summary": "Model Context Protocol 宣布官方 Swift SDK 升格為 Tier 1 標準，與 TypeScript、Python、Go 等並列，由 Apple 工程師參與維護並通過 2026-07-28 規範 100% 相容性測試，支援 macOS、iOS 等全生態裝置。",
+      "source": "Model Context Protocol Blog",
+      "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+      "tags": [
+        "MCP",
+        "Swift SDK",
+        "Apple",
+        "開放標準"
+      ],
+      "archived_at": "2027-01-01T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-17-gemini-enterprise-a2a",
+      "date": "2026-12-17",
+      "category": "enterprise",
+      "title": "Google Cloud 發表 Gemini Enterprise 託管 A2A 代理端點，跨系統調用兼具 IAM 治理",
+      "summary": "Google Developers Blog 發布技術指南，說明 Gemini Enterprise 為自訂 ADK 與 Workflow Builder 代理提供原生託管的 A2A 0.3.0（HTTP+JSON）協定代理端點，使 ServiceNow、Slack 及外部多代理編排架構無須繞過存取控制即可直接調用企業代理。",
+      "source": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "tags": [
+        "Google Cloud",
+        "Gemini",
+        "A2A",
+        "Enterprise",
+        "Multi-Agent"
+      ],
+      "archived_at": "2027-01-01T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-15-openai-dotmail-plus",
+      "date": "2026-12-15",
+      "category": "cloud-agent",
+      "title": "OpenAI 擴大開放 ChatGPT Plus 領取專屬 @dotmail.com 信箱並可對外聯繫",
+      "summary": "繼 Pro 與 Business 方案於 12/8 率先啟用後，月費 20 美元的 Plus 用戶也可替自己的 Dot 申請專屬信箱，不需授權整個 Gmail 即可轉寄派工，並新增代表用戶寄信聯絡外部對象的能力。",
+      "source": "Slate",
+      "url": "https://www.slate.co.il/en/news/2026-12-17-chatgpt-dots-email-address-now-on-plus",
+      "tags": [
+        "ChatGPT Dots",
+        "Dotmail",
+        "OpenAI"
+      ],
+      "archived_at": "2027-01-01T20:34:00+08:00",
       "archive_reason": "removed_from_live"
     },
     {
