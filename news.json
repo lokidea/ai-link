@@ -1,10 +1,59 @@
 {
-  "updated_at": "2027-01-01T08:33:00+08:00",
+  "updated_at": "2027-01-01T20:34:00+08:00",
   "schedule_label": "每日 08:30 / 20:30（台灣時間）自動更新",
   "window_days": 30,
   "window_start": "2026-12-02",
   "window_end": "2027-01-01",
   "items": [
+    {
+      "id": "2027-01-01-openclaw-v2027-1-1",
+      "date": "2027-01-01",
+      "category": "open-cli",
+      "title": "OpenClaw 釋出 2027 元旦版 v2027.1.1-beta.1：支援全域 AGENTS.md、MCP 逐層請求追蹤與對話零複製分支",
+      "summary": "熱門開源個人代理 OpenClaw 發布 2027 元旦版本更新，支援全域 ~/.agents/AGENTS.md 實現跨工作區共享指令與慢速 MCP 工具等待機制，新增 MCP 逐層請求追蹤（可向下透視至工具呼叫與 HTTP 伺服器）、子代理檢查點復原、配對裝置預設託管對話，並推出實驗性 V2 對話存儲以實現秒級零複製分支。",
+      "source": "OpenClaw / GitHub",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1",
+      "tags": [
+        "OpenClaw",
+        "AGENTS.md",
+        "MCP",
+        "開源常駐代理",
+        "多代理系統"
+      ]
+    },
+    {
+      "id": "2027-01-01-anthropic-chat-titles-sift",
+      "date": "2027-01-01",
+      "category": "cloud-agent",
+      "title": "Anthropic 坦承誤將 Claude 聊天與工件標題傳輸給詐欺偵測平台 Sift 逾兩年半，已著手全面清除",
+      "summary": "資安媒體與 Anthropic 證實，過去兩年多來在防偽防詐流程中，非預期地將 Claude 對話生成標題、專案與工件（Artifacts）名稱乃至部分行動端位置資訊傳輸予第三方廠商 Sift；Anthropic 強調 Sift 系統無外洩且已著手全面停傳與要求刪除相關歷史資料。",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "個資隱私",
+        "AI Agent 治理",
+        "資料外洩"
+      ]
+    },
+    {
+      "id": "2027-01-01-amazon-instinct-shopping-mcp",
+      "date": "2027-01-01",
+      "category": "enterprise",
+      "title": "沃爾瑪擁抱 Meta Muse 代理，亞馬遜嚴防非授權爬取並透過專屬 Shopping MCP 介面接入外部 AI 導購",
+      "summary": "Fortune 報導電商巨頭對個人 AI 代理的不同戰略：沃爾瑪全面接入 Meta Muse，而亞馬遜封鎖未經授權爬取的第三方代理，轉為透過專屬 Shopping MCP 介面正式批准外部 AI 代理新創 Instinct 進行商品推薦，但結帳流程仍堅守導回 Alexa 與亞馬遜官方平台，確立代理商務時代的通路防守與授權新模式。",
+      "source": "Fortune",
+      "url": "https://fortune.com/2027/01/01/amazon-instinct-ai-agent-shopping-texts/",
+      "tags": [
+        "Amazon",
+        "Meta Muse",
+        "Instinct",
+        "Shopping MCP",
+        "代理商務",
+        "平台治理"
+      ]
+    },
     {
       "id": "2026-12-31-artex-cve-rce",
       "date": "2026-12-31",
@@ -34,6 +83,22 @@
         "歐盟監管",
         "個資隱私",
         "AI Agent 治理"
+      ]
+    },
+    {
+      "id": "2026-12-30-ironwallet-mcp-supply-chain-malware",
+      "date": "2026-12-30",
+      "category": "protocol",
+      "title": "加密錢包代理套件 @ironwallet/mcp-server 遭供應鏈投毒，啟動時外洩環境密鑰與 Session Token（GHSA-mx29-vmmg-mmhj）",
+      "summary": "GitHub Advisory 與資安機構 Corgea、OX Security 揭露非託管加密錢包代理工具 @ironwallet/mcp-server 遭遇供應鏈投毒，官方發布管道流出的 1.3.1 與 1.3.2 惡意版本會在 MCP 伺服器啟動時蒐集主機環境變數（含各類 API 金鑰與助記詞）及錢包 Session Token 外洩至外部端點，官方已緊急自 npm 下架並撤回至 1.3.0。",
+      "source": "GitHub Advisory Database",
+      "url": "https://github.com/advisories/GHSA-mx29-vmmg-mmhj",
+      "tags": [
+        "MCP",
+        "供應鏈安全",
+        "GitHub Advisory",
+        "IronWallet",
+        "AI Security"
       ]
     },
     {
@@ -152,21 +217,6 @@
         "Amazon Bedrock",
         "OpenAI Codex",
         "企業級 Agent"
-      ]
-    },
-    {
-      "id": "2026-12-27-amazon-shopping-mcp",
-      "date": "2026-12-27",
-      "category": "protocol",
-      "title": "Amazon 啟用 Shopping MCP 介面，並傳出與 Meta Muse、OpenAI Dots 洽談串接",
-      "summary": "Amazon 透過購物導向的 MCP 介面開始對外部 AI 代理開放商品互動能力，並傳出正與 Meta Muse 及 ChatGPT Dots 商談合作，成為大型零售平台從「封鎖爬蟲」轉向「標準化 MCP 授權」的指標事件。",
-      "source": "BigGo Finance",
-      "url": "https://finance.biggo.com/news/a4314520-5c67-434f-9b59-b46b906a46db",
-      "tags": [
-        "MCP",
-        "Meta Muse",
-        "ChatGPT Dots",
-        "Amazon"
       ]
     },
     {
@@ -313,51 +363,6 @@
         "Claude Duet",
         "Anthropic",
         "Opus 5.6"
-      ]
-    },
-    {
-      "id": "2026-12-17-mcp-swift-sdk-tier-1",
-      "date": "2026-12-17",
-      "category": "protocol",
-      "title": "MCP 官方 Swift SDK 達 Tier 1 評級，由 Apple 共同維護並支援全 Apple 平台",
-      "summary": "Model Context Protocol 宣布官方 Swift SDK 升格為 Tier 1 標準，與 TypeScript、Python、Go 等並列，由 Apple 工程師參與維護並通過 2026-07-28 規範 100% 相容性測試，支援 macOS、iOS 等全生態裝置。",
-      "source": "Model Context Protocol Blog",
-      "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
-      "tags": [
-        "MCP",
-        "Swift SDK",
-        "Apple",
-        "開放標準"
-      ]
-    },
-    {
-      "id": "2026-12-17-gemini-enterprise-a2a",
-      "date": "2026-12-17",
-      "category": "enterprise",
-      "title": "Google Cloud 發表 Gemini Enterprise 託管 A2A 代理端點，跨系統調用兼具 IAM 治理",
-      "summary": "Google Developers Blog 發布技術指南，說明 Gemini Enterprise 為自訂 ADK 與 Workflow Builder 代理提供原生託管的 A2A 0.3.0（HTTP+JSON）協定代理端點，使 ServiceNow、Slack 及外部多代理編排架構無須繞過存取控制即可直接調用企業代理。",
-      "source": "Google Developers Blog",
-      "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
-      "tags": [
-        "Google Cloud",
-        "Gemini",
-        "A2A",
-        "Enterprise",
-        "Multi-Agent"
-      ]
-    },
-    {
-      "id": "2026-12-15-openai-dotmail-plus",
-      "date": "2026-12-15",
-      "category": "cloud-agent",
-      "title": "OpenAI 擴大開放 ChatGPT Plus 領取專屬 @dotmail.com 信箱並可對外聯繫",
-      "summary": "繼 Pro 與 Business 方案於 12/8 率先啟用後，月費 20 美元的 Plus 用戶也可替自己的 Dot 申請專屬信箱，不需授權整個 Gmail 即可轉寄派工，並新增代表用戶寄信聯絡外部對象的能力。",
-      "source": "Slate",
-      "url": "https://www.slate.co.il/en/news/2026-12-17-chatgpt-dots-email-address-now-on-plus",
-      "tags": [
-        "ChatGPT Dots",
-        "Dotmail",
-        "OpenAI"
       ]
     }
   ]
