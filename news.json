@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31T20:32:00+08:00",
+  "updated_at": "2027-01-01T08:33:00+08:00",
   "schedule_label": "每日 08:30 / 20:30（台灣時間）自動更新",
   "window_days": 30,
-  "window_start": "2026-12-01",
-  "window_end": "2026-12-31",
+  "window_start": "2026-12-02",
+  "window_end": "2027-01-01",
   "items": [
     {
       "id": "2026-12-31-artex-cve-rce",
@@ -95,6 +95,22 @@
       ]
     },
     {
+      "id": "2026-12-28-ui-tars-cve-81735",
+      "date": "2026-12-28",
+      "category": "enterprise",
+      "title": "字節跳動開源代理 UI-TARS 爆發 CVSS 10.0 嚴重漏洞（CVE-2026-81735），MCP 伺服器遭在野攻擊",
+      "summary": "安全機構 Pluto Security 與 VulnCheck 揭露字節跳動開源電腦操作代理 UI-TARS 之 MCP HTTP 伺服器因預設監聽所有網路介面且無身分驗證，遭攻擊者在野發起未授權遠端指令執行（RCE），已被列入 KEV 清單。",
+      "source": "Pluto Security",
+      "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
+      "tags": [
+        "UI-TARS",
+        "CVE-2026-81735",
+        "MCP",
+        "AI Security",
+        "資安漏洞"
+      ]
+    },
+    {
       "id": "2026-12-28-paperclip-auth-bypass",
       "date": "2026-12-28",
       "category": "enterprise",
@@ -154,6 +170,21 @@
       ]
     },
     {
+      "id": "2026-12-25-openclaw-v2026-12-25",
+      "date": "2026-12-25",
+      "category": "open-cli",
+      "title": "OpenClaw 釋出 v2026.12.25：強化 Gateway 斷線留存、Codex 摘要同步與排程任務子代理權限隔離",
+      "summary": "開源個人代理框架 OpenClaw 發布 v2026.12.25，確保在 Gateway 重啟或 CLI 摘要失敗時自動留存完整回覆，解決 Codex 於長思考摘要期間重發訊息問題，並嚴格限制排程任務啟動 CLI 子代理時之工具與應用權限。",
+      "source": "OpenClaw / GitHub",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/2026.12.25",
+      "tags": [
+        "OpenClaw",
+        "Codex",
+        "開源代理",
+        "Gateway"
+      ]
+    },
+    {
       "id": "2026-12-24-quarkus-mcp-cve-hijacking",
       "date": "2026-12-24",
       "category": "protocol",
@@ -185,19 +216,6 @@
       ]
     },
     {
-      "id": "2026-12-23-openclaw-v2026-12-23",
-      "date": "2026-12-23",
-      "category": "open-cli",
-      "title": "OpenClaw 推出 v2026.12.23 大型版本更新，彙整 69 位貢獻者逾 180 項 PR",
-      "summary": "高人氣開源常駐個人代理 OpenClaw 持續高頻迭代，12 月連發多個穩定性與復原能力修補版本，v2026.12.23 集結 209 筆提交強化長時任務與多通道整合可靠度。",
-      "source": "OpenClaw / GitHub",
-      "url": "https://github.com/openclaw/openclaw/releases",
-      "tags": [
-        "OpenClaw",
-        "開源常駐代理"
-      ]
-    },
-    {
       "id": "2026-12-23-hermes-v1-1-0",
       "date": "2026-12-23",
       "category": "open-cli",
@@ -209,6 +227,21 @@
         "Hermes Agent",
         "Plugin SDK",
         "Computer Use"
+      ]
+    },
+    {
+      "id": "2026-12-22-windows-365-agents-mcp",
+      "date": "2026-12-22",
+      "category": "protocol",
+      "title": "微軟正式推出 Windows 365 for Agents MCP Server，為 AI 代理提供受控雲端 PC 操作環境",
+      "summary": "微軟宣布 Windows 365 for Agents MCP 伺服器正式全面推出（GA），允許 AI 代理透過標準 Model Context Protocol（MCP）取得專屬 Cloud PC 完整操作權限，支援像素級桌面互動、Microsoft Edge 瀏覽器自動化與 Windows UI Automation 語意檢測，並由 Entra ID 與 Graph API 集中治理。",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-windows-365-agents",
+      "tags": [
+        "Windows 365",
+        "MCP",
+        "Copilot Studio",
+        "Microsoft"
       ]
     },
     {
@@ -325,49 +358,6 @@
         "ChatGPT Dots",
         "Dotmail",
         "OpenAI"
-      ]
-    },
-    {
-      "id": "2026-12-10-duet-global-muse-taiwan",
-      "date": "2026-12-10",
-      "category": "cloud-agent",
-      "title": "Claude Duet 取消候補開放全球 153 國，Meta Muse 同日正式登台",
-      "summary": "Anthropic 宣布 Claude Duet 走出研究預覽並在台灣等 153 國全面開放（Team 方案於 12/17 預設啟用）；同日 Meta Muse 也在台灣上線並攜手 momo、PChome、蝦皮等 11 家在地夥伴。",
-      "source": "Anthropic / Claude",
-      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
-      "tags": [
-        "Claude Duet",
-        "Meta Muse",
-        "台灣上線"
-      ]
-    },
-    {
-      "id": "2026-12-09-uk-cma-meta-whatsapp",
-      "date": "2026-12-09",
-      "category": "enterprise",
-      "title": "英國 CMA 啟動反壟斷調查：檢視 Meta 是否在 WhatsApp 封鎖競爭對手 AI Agent",
-      "summary": "英國競爭與市場管理局（CMA）針對 Meta 限制其他廠商 AI 代理透過 WhatsApp 服務用戶展開正式調查，成為大廠「圍牆花園」與跨廠商代理互通的首批重量級監管案例。",
-      "source": "UK Gov (CMA)",
-      "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
-      "tags": [
-        "Meta Muse",
-        "WhatsApp",
-        "反壟斷監管"
-      ]
-    },
-    {
-      "id": "2026-12-08-aaif-mcp-5b-downloads",
-      "date": "2026-12-08",
-      "category": "protocol",
-      "title": "Agentic AI Foundation (AAIF) 揭露 MCP SDK 下載量破 50 億次，宣布 2027 首波議程",
-      "summary": "同時託管 MCP 與 A2A 的 Linux Foundation 旗下基金會 AAIF 公布 AGNTCon + MCPCon 2027 首波講者，並揭露 MCP SDK 累計下載量突破 50 億次，加速確立跨廠商協定基礎設施。",
-      "source": "Agentic AI Foundation",
-      "url": "https://aaif.io/news/agentic-ai-foundation-announces-first-keynote-speakers-for-agntcon-mcpcon-north-america-2027",
-      "tags": [
-        "AAIF",
-        "MCP",
-        "A2A",
-        "開放標準"
       ]
     }
   ]
