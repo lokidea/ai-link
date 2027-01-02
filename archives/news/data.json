@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:33:00+08:00",
+  "updated_at": "2027-01-02T20:34:00+08:00",
   "items": [
     {
       "id": "2026-12-27-amazon-shopping-mcp",
@@ -19,6 +19,58 @@
       "archive_reason": "removed_from_live"
     },
     {
+      "id": "2026-12-25-openclaw-v2026-12-25",
+      "date": "2026-12-25",
+      "category": "open-cli",
+      "title": "OpenClaw 釋出 v2026.12.25：強化 Gateway 斷線留存、Codex 摘要同步與排程任務子代理權限隔離",
+      "summary": "開源個人代理框架 OpenClaw 發布 v2026.12.25，確保在 Gateway 重啟或 CLI 摘要失敗時自動留存完整回覆，解決 Codex 於長思考摘要期間重發訊息問題，並嚴格限制排程任務啟動 CLI 子代理時之工具與應用權限。",
+      "source": "OpenClaw / GitHub",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/2026.12.25",
+      "tags": [
+        "OpenClaw",
+        "Codex",
+        "開源代理",
+        "Gateway"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-24-quarkus-mcp-cve-hijacking",
+      "date": "2026-12-24",
+      "category": "protocol",
+      "title": "Quarkus MCP Server 擴充套件揭露通知流串接劫持漏洞（CVE-2026-157950）",
+      "summary": "NIST NVD 與 Red Hat 揭露 Quarkus MCP（Model Context Protocol）Server 擴充套件在 HTTP 傳輸實現中存在漏洞，其暫態通知連線採用可預測序號且欠缺所有權校驗，可能導致攻擊者攔截或終止其他用戶的 MCP 通知資料流。",
+      "source": "NIST NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157950",
+      "tags": [
+        "MCP",
+        "Quarkus",
+        "CVE",
+        "Protocol Security",
+        "Vulnerability"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-24-claude-code-2-1-358",
+      "date": "2026-12-24",
+      "category": "open-cli",
+      "title": "Claude Code 釋出 v2.1.358：全面預設 Opus 5.6，並將並行子代理上限調升至 64 個",
+      "summary": "Anthropic 終端工程代理 Claude Code 推出 12 月下旬重大更新，正式將預設模型提升為 Claude Opus 5.6 與 Sonnet 5.6，並行 Subagents 數量上限由 20 個擴充至 64 個，並強化檔案系統沙盒授權防護。",
+      "source": "Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "Claude Code",
+        "Anthropic",
+        "Subagents",
+        "Opus 5.6"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
       "id": "2026-12-23-openclaw-v2026-12-23",
       "date": "2026-12-23",
       "category": "open-cli",
@@ -31,6 +83,72 @@
         "開源常駐代理"
       ],
       "archived_at": "2027-01-01T08:33:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-23-hermes-v1-1-0",
+      "date": "2026-12-23",
+      "category": "open-cli",
+      "title": "Hermes Agent 發布 v1.1.0，新增 Beta Plugin SDK 並最佳化電腦操作流程",
+      "summary": "Nous Research 釋出 Hermes Agent v1.1.0，縮短 Computer Use 執行步數、推出測試版 Plugin SDK 方便擴充自訂整合，並於 12 月底持續釋出 v1.1.2 Canary 修補更新。",
+      "source": "NousResearch / GitHub",
+      "url": "https://github.com/NousResearch/hermes-agent/releases",
+      "tags": [
+        "Hermes Agent",
+        "Plugin SDK",
+        "Computer Use"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-22-windows-365-agents-mcp",
+      "date": "2026-12-22",
+      "category": "protocol",
+      "title": "微軟正式推出 Windows 365 for Agents MCP Server，為 AI 代理提供受控雲端 PC 操作環境",
+      "summary": "微軟宣布 Windows 365 for Agents MCP 伺服器正式全面推出（GA），允許 AI 代理透過標準 Model Context Protocol（MCP）取得專屬 Cloud PC 完整操作權限，支援像素級桌面互動、Microsoft Edge 瀏覽器自動化與 Windows UI Automation 語意檢測，並由 Entra ID 與 Graph API 集中治理。",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-windows-365-agents",
+      "tags": [
+        "Windows 365",
+        "MCP",
+        "Copilot Studio",
+        "Microsoft"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-22-things-mcp-support",
+      "date": "2026-12-22",
+      "category": "protocol",
+      "title": "知名待辦事項軟體 Things 宣布支援 MCP，開放 Claude 與 ChatGPT 等外部代理安全串接",
+      "summary": "老牌生產力工具 Things 釋出 3.26 公開測試版並導入 Model Context Protocol（MCP），提供 Mac 本機與雲端兩款 MCP Server，讓使用者可將待辦清單以標準化協定安全連結至 Claude、ChatGPT 與 Dot 等 AI 代理。",
+      "source": "Cultured Code",
+      "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+      "tags": [
+        "MCP",
+        "Things",
+        "開放標準",
+        "個人生產力"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-22-cisa-servicenow-cve",
+      "date": "2026-12-22",
+      "category": "enterprise",
+      "title": "CISA 將 ServiceNow AI 平台漏洞（CVE-2026-138442）列入已知遭利用清單",
+      "summary": "美國網路安全局（CISA）針對 ServiceNow AI Platform 漏洞發布緊急修補警告，凸顯企業在部署高權限跨部門 AI 控制面時，必須同步做好沙盒隔離與快速修補機制。",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "tags": [
+        "ServiceNow",
+        "企業安全",
+        "CVE"
+      ],
+      "archived_at": "2027-01-02T20:34:00+08:00",
       "archive_reason": "removed_from_live"
     },
     {
