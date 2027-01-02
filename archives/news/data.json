@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T20:34:00+08:00",
+  "updated_at": "2027-01-02T08:33:00+08:00",
   "items": [
     {
       "id": "2026-12-27-amazon-shopping-mcp",
@@ -31,6 +31,54 @@
         "開源常駐代理"
       ],
       "archived_at": "2027-01-01T08:33:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-21-meta-muse-network",
+      "date": "2026-12-21",
+      "category": "cloud-agent",
+      "title": "Meta 發表「Muse Network」，讓不同使用者的個人 AI 代理直接互相溝通",
+      "summary": "Meta 推出 Muse Network 支援跨用戶 Muse 代理直接協調行程與資訊，強調聯絡人層級授權、Sentinel 監控 AI 與端對端加密；同日 Muse 亦於 Ray-Ban 智慧眼鏡展開測試。",
+      "source": "BigGo Finance",
+      "url": "https://finance.biggo.com/news/74830e8e-754b-4292-8d60-c1375a43bb77",
+      "tags": [
+        "Meta Muse",
+        "Muse Network",
+        "Agent-to-Agent"
+      ],
+      "archived_at": "2027-01-02T08:33:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-21-deepmind-agent-security",
+      "date": "2026-12-21",
+      "category": "enterprise",
+      "title": "Google DeepMind 推出即時 AI Agent 安全監護架構，首波導入 Antigravity Auto 模式",
+      "summary": "Google DeepMind 發表針對自主代理執行系統指令與瀏覽外部連結的即時安全監督機制，協助在背景自動化與防禦提示詞注入（Prompt Injection）之間取得平衡。",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "tags": [
+        "Antigravity",
+        "Google DeepMind",
+        "資安監控"
+      ],
+      "archived_at": "2027-01-02T08:33:00+08:00",
+      "archive_reason": "removed_from_live"
+    },
+    {
+      "id": "2026-12-21-claude-opus-sonnet-5-6-duet",
+      "date": "2026-12-21",
+      "category": "cloud-agent",
+      "title": "Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6，同步推送至 Claude Duet",
+      "summary": "Anthropic 發布新一代 Opus 5.6 與 Sonnet 5.6 模型，並開放 Pro、Max、Ultra 等訂閱用戶直接在 Claude Duet 設定中切換底層模型與推理強度（Effort Level）。",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "tags": [
+        "Claude Duet",
+        "Anthropic",
+        "Opus 5.6"
+      ],
+      "archived_at": "2027-01-02T08:33:00+08:00",
       "archive_reason": "removed_from_live"
     },
     {

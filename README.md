@@ -10,11 +10,13 @@
 ## 最新動態｜近一個月新聞專區
 
 <!-- NEWS:START -->
-> **滾動收錄區間**：2026-12-02 ～ 2027-01-01（過去 30 天）｜**最後更新**：2027-01-01 20:34 (UTC+8)｜每日 08:30 / 20:30（台灣時間）自動更新
+> **滾動收錄區間**：2026-12-03 ～ 2027-01-02（過去 30 天）｜**最後更新**：2027-01-02 08:33 (UTC+8)｜每日 08:30 / 20:30（台灣時間）自動更新
 
 * `2027-01-01` **【開源代理與 CLI】[OpenClaw 釋出 2027 元旦版 v2027.1.1-beta.1：支援全域 AGENTS.md、MCP 逐層請求追蹤與對話零複製分支](https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1)**（OpenClaw / GitHub）— 熱門開源個人代理 OpenClaw 發布 2027 元旦版本更新，支援全域 ~/.agents/AGENTS.md 實現跨工作區共享指令與慢速 MCP 工具等待機制，新增 MCP 逐層請求追蹤（可向下透視至工具呼叫與 HTTP 伺服器）、子代理檢查點復原、配對裝置預設託管對話，並推出實驗性 V2 對話存儲以實現秒級零複製分支。
+* `2027-01-01` **【開源代理與 CLI】[Nous Research 釋出 Hermes Agent v1.1.3：市集新增預製代理分頁、本機 TinyASR 語音辨識與自然語言排程](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3)**（Nous Research / GitHub）— Nous Research 於 2027 元旦發布 Hermes Agent v1.1.3 穩定版修補，彙整 1,691 項 PR；在 Marketplace 新增 Agents 分頁支援一鍵安裝 13 款開箱即用預製代理（如學習教練、收件匣管家）；內建僅 35 MB 的本機端 TinyASR 語音辨識引擎支援 75 種語言離線語音轉文字；並支援直接以自然語言文字建立例行任務排程（Routines）與內建瀏覽器彈出式視窗登入。
 * `2027-01-01` **【雲端個人代理】[Anthropic 坦承誤將 Claude 聊天與工件標題傳輸給詐欺偵測平台 Sift 逾兩年半，已著手全面清除](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html)**（The Hacker News）— 資安媒體與 Anthropic 證實，過去兩年多來在防偽防詐流程中，非預期地將 Claude 對話生成標題、專案與工件（Artifacts）名稱乃至部分行動端位置資訊傳輸予第三方廠商 Sift；Anthropic 強調 Sift 系統無外洩且已著手全面停傳與要求刪除相關歷史資料。
 * `2027-01-01` **【企業與安全治理】[沃爾瑪擁抱 Meta Muse 代理，亞馬遜嚴防非授權爬取並透過專屬 Shopping MCP 介面接入外部 AI 導購](https://fortune.com/2027/01/01/amazon-instinct-ai-agent-shopping-texts/)**（Fortune）— Fortune 報導電商巨頭對個人 AI 代理的不同戰略：沃爾瑪全面接入 Meta Muse，而亞馬遜封鎖未經授權爬取的第三方代理，轉為透過專屬 Shopping MCP 介面正式批准外部 AI 代理新創 Instinct 進行商品推薦，但結帳流程仍堅守導回 Alexa 與亞馬遜官方平台，確立代理商務時代的通路防守與授權新模式。
+* `2026-12-31` **【企業與安全治理】[新型自主攻擊代理框架「Numa」現蹤，透過雙 Agent 協同自動化探測與濫用 API 漏洞（CVE-2026-160778）](https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html)**（The Hacker News）— 資安機構 Lupovis 與 The Hacker News 揭露，攻擊者正使用名為「Numa」的新型雙代理（Dual-Agent）架構實施自主網路攻擊。Numa 配置專門發動探測的 Operator 代理與負責驗證有效性的 Analyst 代理，利用公開 OpenAPI 規格在數分鐘內窮舉未授權端點，並成功在 HaloPSA 漏洞揭露前 24 天自動化發動攻擊，凸顯自主 AI 代理在網路攻防兩端的武器化新挑戰。
 * `2026-12-31` **【企業與安全治理】[AI 代理滲透測試平台 BaaRai ARTEX 揭露 RCE 與指令解析繞過高危漏洞（CVE-2026-162826 / CVE-2026-162824）](https://nvd.nist.gov/vuln/detail/CVE-2026-162826)**（NIST NVD）— 安全機構與 NIST 揭露 BaaRai ARTEX 自託管代理平台 0.7.2 存在共享瀏覽器遠端程式碼執行（RCE）漏洞（CVE-2026-162826）及 sg/tmux 命令行解析不完全導致的限制繞過漏洞（CVE-2026-162824），官方已於 0.7.3 緊急修補。
 * `2026-12-30` **【企業與安全治理】[德國消保組織向 Meta 發出正式警告，質疑個人代理 Muse 服務條款轉嫁隱私責任與採購風險](https://www.notebookcheck.net/Meta-Muse-terms-challenged-in-Germany-What-users-should-know.1491864.0.html)**（Notebookcheck）— 德國下薩克森邦消保中心對 Meta 提出正式警告，抨擊個人 AI 代理 Muse 要求用戶自行承擔通訊錄第三方個資授權條款不具法律效力，並質疑預設開啟對話訓練與免除代理代購金融風險之規範。
 * `2026-12-30` **【協定與標準】[加密錢包代理套件 @ironwallet/mcp-server 遭供應鏈投毒，啟動時外洩環境密鑰與 Session Token（GHSA-mx29-vmmg-mmhj）](https://github.com/advisories/GHSA-mx29-vmmg-mmhj)**（GitHub Advisory Database）— GitHub Advisory 與資安機構 Corgea、OX Security 揭露非託管加密錢包代理工具 @ironwallet/mcp-server 遭遇供應鏈投毒，官方發布管道流出的 1.3.1 與 1.3.2 惡意版本會在 MCP 伺服器啟動時蒐集主機環境變數（含各類 API 金鑰與助記詞）及錢包 Session Token 外洩至外部端點，官方已緊急自 npm 下架並撤回至 1.3.0。
@@ -22,8 +24,6 @@
 * `2026-12-30` **【企業與安全治理】[NIST NVD 揭露 Hermes Agent 雲端元數據 SSRF 繞過漏洞（CVE-2026-162417）](https://nvd.nist.gov/vuln/detail/CVE-2026-162417)**（NIST NVD）— 美國國家標準暨技術研究院（NIST）NVD 揭露開源常駐代理 Hermes Agent 在 1.0.1 之前版本存在 URL 安全過濾缺陷，攻擊者可藉由 NAT64 與 6to4 編碼繞過私有位址檢查，向雲端主機 Metadata 服務發起 SSRF 竊取憑證，官方已於 v1.0.1 修復。
 * `2026-12-29` **【開源代理與 CLI】[開源多代理桌面工作台 BotArk 發布：支援多 Agent 協同會議室、Slack 無伺服器連線與 MCP 審批](https://github.com/qybaihe/botark)**（BotArk / GitHub）— 開源個人代理桌面應用 BotArk（原 BotHub）推出重大更新，整合 Grok Bot、ChatGPT Dots、Meta Muse 與 Hermes 等多平台個人代理，新增多代理圓桌自動交接（Autonomous @mention handoffs）、Slack Socket Mode 連線與本機 MCP 審批抽屜。
 * `2026-12-29` **【開源代理與 CLI】[Google Antigravity 新增網頁端遠端分支、互動式 MCP Apps 與外掛跨裝置同步](https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/)**（TestingCatalog）— Google Antigravity 針對個人 Google 帳號釋出網頁對話分支（Remote Forking）、互動式 MCP Apps、跨裝置外掛同步與桌面檔案預覽，搭配同月上線的 Android／iOS 行動版進一步串連多裝置工作流。
-* `2026-12-28` **【企業與安全治理】[字節跳動開源代理 UI-TARS 爆發 CVSS 10.0 嚴重漏洞（CVE-2026-81735），MCP 伺服器遭在野攻擊](https://pluto.security/blog/cvss-10-in-bytedance/)**（Pluto Security）— 安全機構 Pluto Security 與 VulnCheck 揭露字節跳動開源電腦操作代理 UI-TARS 之 MCP HTTP 伺服器因預設監聽所有網路介面且無身分驗證，遭攻擊者在野發起未授權遠端指令執行（RCE），已被列入 KEV 清單。
-* `2026-12-28` **【企業與安全治理】[開源多代理編排平台 Paperclip 揭露授權繞過漏洞，可偽造審批並喚醒任意 Agent](https://www.vulncheck.com/advisories/paperclip-paperclipai-server-through-2026.1221.0-authorization-bypass-via-requestedbyagentid)**（VulnCheck）— 資安情報機構 VulnCheck 揭露熱門開源 AI Agent 團隊協作平台 Paperclip 存在授權繞過缺陷，攻擊者可偽造 requestedByAgentId 發起審批並透過心跳喚醒指定 Agent，凸顯多代理系統的治理與存取控制挑戰。
 
 *完整 24 則近一個月新聞與互動篩選請見 [AI-Link 線上網頁新聞專區](https://lokidea.github.io/ai-link/#news)。*
 <!-- NEWS:END -->
